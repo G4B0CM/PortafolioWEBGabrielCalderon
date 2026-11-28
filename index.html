@@ -1,568 +1,474 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
-
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gabriel Calderón | Software Developer</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="meta.title">Gabriel Calderón · Data & ML for Fraud Prevention</title>
+  <meta name="description" data-i18n-attr="content:meta.desc" content="Fraud analytics, anomaly detection and automation for financial services. Software Engineer from Ecuador, open to remote roles.">
+  <meta name="theme-color" content="#1E4FD8">
+  <meta property="og:title" content="Gabriel Calderón · Data & ML for Fraud Prevention">
+  <meta property="og:description" content="Fraud analytics, anomaly detection and automation. Software Engineer from Ecuador, open to remote roles.">
+  <meta property="og:image" content="static/img/foto_actual.jpeg">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231E4FD8'/%3E%3Ccircle cx='23' cy='9' r='4' fill='%2322D3EE'/%3E%3Ctext x='6' y='24' font-family='Arial' font-weight='700' font-size='16' fill='white'%3EG%3C/text%3E%3C/svg%3E">
 
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Geist:wght@400..600&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/styles.css">
 
-    <!-- Google Fonts: Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
-
-    <!-- Chart.js for graphs -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-
-    <!-- ScrollReveal for scroll animations -->
-    <script src="https://unpkg.com/scrollreveal"></script>
-
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #0a192f;
-            /* Dark navy blue */
-            color: #ccd6f6;
-            /* Main text color (off-white) */
-        }
-
-        .text-accent {
-            color: #64ffda;
-            /* Bright cyan-green */
-        }
-
-        .bg-accent {
-            background-color: #64ffda;
-        }
-
-        .border-accent {
-            border-color: #64ffda;
-        }
-
-        .highlight-link {
-            position: relative;
-            display: inline-block;
-            text-decoration: none;
-            color: #ccd6f6;
-            transition: color 0.3s;
-        }
-
-        .highlight-link:hover {
-            color: #64ffda;
-        }
-
-        .highlight-link::after {
-            content: '';
-            position: absolute;
-            width: 100%;
-            transform: scaleX(0);
-            height: 2px;
-            bottom: -4px;
-            left: 0;
-            background-color: #64ffda;
-            transform-origin: bottom right;
-            transition: transform 0.3s ease-out;
-        }
-
-        .highlight-link:hover::after {
-            transform: scaleX(1);
-            transform-origin: bottom left;
-        }
-
-        .card {
-            background-color: #112240;
-            /* Slightly lighter blue */
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 30px -15px rgba(2, 12, 27, 0.7);
-        }
-
-        /* Timeline styles */
-        .timeline-item {
-            position: relative;
-            padding-bottom: 2rem;
-            padding-left: 2.5rem;
-        }
-
-        .timeline-item:last-child {
-            padding-bottom: 0;
-        }
-
-        .timeline-item::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 5px;
-            width: 2px;
-            height: 100%;
-            background-color: #233554;
-            /* Line color */
-        }
-
-        .timeline-dot {
-            position: absolute;
-            left: -8px;
-            top: 5px;
-            width: 18px;
-            height: 18px;
-            border: 3px solid #64ffda;
-            border-radius: 50%;
-            background-color: #0a192f;
-            z-index: 1;
-        }
-
-        /* --- BACKGROUND IMAGE STYLES --- */
-        #hero {
-            position: relative;
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-            background-image: url('static/img/Img1.jpeg');
-        }
-
-        #hero::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-color: rgba(10, 25, 47, 0.85);
-            z-index: 1;
-        }
-
-        #hero>div {
-            position: relative;
-            z-index: 2;
-        }
-    </style>
+  <script>
+    // Aplica tema e idioma guardados antes de pintar, para evitar parpadeo.
+    document.documentElement.classList.add('js');
+    try {
+      var t = localStorage.getItem('theme');
+      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  </script>
 </head>
 
-<body class="w-full">
+<body>
+  <a class="skip" href="#main" data-i18n="a11y.skip">Skip to content</a>
 
-    <!-- Header -->
-    <header id="header"
-        class="fixed top-0 left-0 right-0 z-50 bg-opacity-80 backdrop-blur-md bg-[#0a192f]/80 shadow-md transition-all duration-300">
-        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
-            <a href="#" class="text-2xl font-bold text-accent">G4B0CM</a>
-            <div class="hidden md:flex items-center space-x-8">
-                <a href="#about" class="highlight-link">About Me</a>
-                <a href="#experience" class="highlight-link">Experience</a>
-                <a href="#projects" class="highlight-link">Projects</a>
-                <a href="#skills" class="highlight-link">Skills</a>
-                <a href="#contact"
-                    class="px-4 py-2 border-2 border-accent text-accent rounded-md hover:bg-accent hover:text-[#0a192f] transition-colors">Contact</a>
-            </div>
-            <div class="md:hidden">
-                <button id="mobile-menu-button" class="text-accent">
-                    <i data-lucide="menu"></i>
-                </button>
-            </div>
-        </nav>
-        <!-- Mobile Menu -->
-        <div id="mobile-menu" class="hidden md:hidden bg-[#112240] p-4">
-            <a href="#about" class="block py-2 text-center highlight-link">About Me</a>
-            <a href="#experience" class="block py-2 text-center highlight-link">Experience</a>
-            <a href="#projects" class="block py-2 text-center highlight-link">Projects</a>
-            <a href="#skills" class="block py-2 text-center highlight-link">Skills</a>
-            <a href="#contact"
-                class="block mt-2 text-center px-4 py-2 border-2 border-accent text-accent rounded-md hover:bg-accent hover:text-[#0a192f] transition-colors">Contact</a>
-        </div>
-    </header>
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" id="header">
+    <nav class="nav container" aria-label="Main">
+      <a href="#top" class="logo" aria-label="Gabriel Calderón, home">
+        Gabriel<span class="logo-last">&nbsp;Calderón</span><span class="logo-dot" aria-hidden="true"></span>
+      </a>
 
-    <!-- Hero Section (full-width) -->
-    <section id="hero" class="min-h-screen flex items-center justify-start pt-24">
-        <div class="reveal container mx-auto px-6 md:px-12 lg:px-24">
-            <p class="text-accent text-lg mb-4">Hi, my name is</p>
-            <h1 class="text-4xl md:text-7xl font-black text-[#ccd6f6]">Gabriel Calderón.</h1>
-            <h2 class="text-4xl md:text-6xl font-black text-[#8892b0] mt-2">I build the software of the future.</h2>
-            <p class="mt-6 max-w-xl text-lg text-[#8892b0]">
-                I am a Software Engineering student passionate about development, leadership, and data analysis.
-                Currently, I'm exploring the world of Machine Learning and cybersecurity at <span
-                    class="text-accent">Diners Club</span>, while leading initiatives as the President of the Faculty of
-                Engineering.
-            </p>
-            <div class="mt-8 flex space-x-4">
-                <a href="https://github.com/G4B0CM" target="_blank"
-                    class="px-6 py-3 border-2 border-accent text-accent rounded-md hover:bg-accent hover:text-[#0a192f] transition-colors flex items-center space-x-2">
-                    <i data-lucide="github"></i>
-                    <span>My GitHub</span>
-                </a>
-            </div>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#about" data-i18n="nav.about">About</a></li>
+        <li><a href="#experience" data-i18n="nav.experience">Experience</a></li>
+        <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
+        <li><a href="#leadership" data-i18n="nav.leadership">Leadership</a></li>
+        <li><a href="#skills" data-i18n="nav.skills">Skills</a></li>
+        <li class="nav-cta-mobile"><a href="#contact" class="btn btn-primary" data-i18n="nav.contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="pill-toggle" id="lang-toggle" type="button" aria-label="Cambiar a español">
+          <span data-lang="en">EN</span><span data-lang="es">ES</span>
+        </button>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode">
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <a href="#contact" class="btn btn-primary nav-cta" data-i18n="nav.contact">Contact</a>
+        <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow reveal"><span class="dot" aria-hidden="true"></span><span data-i18n="hero.eyebrow">Data & ML · Fraud Prevention</span></p>
+          <h1 class="hero-name reveal">Gabriel Calderón</h1>
+          <p class="hero-headline reveal" data-i18n="hero.headline">I turn transaction data into decisions made in <em>minutes</em>, not days.</p>
+          <p class="hero-sub reveal" data-i18n="hero.sub">Fraud analytics trainee at a financial services company whose fraud team watches over ~70% of Ecuador's credit card transactions. Final-semester Software Engineering student. Open to remote roles in Data/ML and Fraud Analytics.</p>
+          <div class="hero-ctas reveal">
+            <a href="#contact" class="btn btn-primary btn-lg">
+              <span data-i18n="hero.cta">Get in touch</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a href="https://www.linkedin.com/in/gabriel-calderon-matute-50bb422b5/" target="_blank" rel="noopener" class="btn btn-ghost btn-lg">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/></svg>
+              LinkedIn
+            </a>
+            <a href="https://github.com/G4B0CM" target="_blank" rel="noopener" class="btn btn-ghost btn-lg">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+              GitHub
+            </a>
+          </div>
         </div>
+
+        <div class="hero-visual reveal">
+          <figure class="portrait">
+            <img src="static/img/foto_actual.jpeg" width="2560" height="1706" alt="Portrait of Gabriel Calderón" data-i18n-attr="alt:hero.alt" fetchpriority="high">
+          </figure>
+          <!-- Firma de marca: la señal -->
+          <div class="signal-card" aria-hidden="true">
+            <div class="signal-head">
+              <span class="signal-live"><span class="pulse"></span><span data-i18n="signal.live">Live monitoring</span></span>
+              <span class="mono signal-tag" data-i18n="signal.tag">Anomaly</span>
+            </div>
+            <svg class="signal-line" viewBox="0 0 320 90" preserveAspectRatio="none">
+              <polyline class="signal-path" points="0,62 18,56 36,64 54,52 72,60 90,54 108,62 126,50 144,58 162,52 180,61 198,54 216,60 234,55 248,58 258,12 268,57 284,52 302,58 320,54"/>
+              <circle class="signal-ring" cx="258" cy="12" r="9"/>
+              <circle class="signal-point" cx="258" cy="12" r="3.5"/>
+            </svg>
+            <div class="signal-foot mono">
+              <span><s>36h</s> → 5 min</span>
+              <span data-i18n="signal.foot">alert raised</span>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- The rest of the content remains inside <main> to maintain the container -->
-    <main class="container mx-auto px-6 md:px-12 lg:px-24">
+    <!-- ============ IMPACT ============ -->
+    <section class="impact" aria-label="Impact in numbers" data-i18n-attr="aria-label:impact.label">
+      <div class="container">
+        <ul class="impact-grid">
+          <li class="metric reveal">
+            <p class="metric-num mono"><s>36 h</s> → 5 min</p>
+            <p class="metric-label" data-i18n="impact.m1">Fraud alert detection time</p>
+          </li>
+          <li class="metric reveal">
+            <p class="metric-num mono">112+ h<small>/wk</small></p>
+            <p class="metric-label" data-i18n="impact.m2">Manual team work, now fully automated</p>
+          </li>
+          <li class="metric reveal">
+            <p class="metric-num mono">~70%</p>
+            <p class="metric-label" data-i18n="impact.m3">of Ecuador's credit card transactions under the monitoring I helped rebuild</p>
+          </li>
+          <li class="metric reveal">
+            <p class="metric-num mono">3,000+</p>
+            <p class="metric-label" data-i18n="impact.m4">attendees at university events powered by apps I led</p>
+          </li>
+          <li class="metric reveal">
+            <p class="metric-num mono">71</p>
+            <p class="metric-label" data-i18n="impact.m5">people in the student government team I helped organize</p>
+          </li>
+        </ul>
+      </div>
+    </section>
 
-        <!-- About Me Section -->
-        <section id="about" class="py-24">
-            <div class="reveal">
-                <h2 class="text-3xl font-bold flex items-center mb-12"><span
-                        class="text-accent mr-3 text-2xl">01.</span>About Me</h2>
-                <div class="grid grid-cols-1 md:grid-cols-5 gap-10">
-                    <div class="md:col-span-3 text-lg text-[#8892b0]">
-                        <p class="mb-4">
-                            Since beginning my journey in Software Engineering, I have focused on applying technology to
-                            solve complex problems. My experience ranges from <span
-                                class="text-accent">full-stack</span> development to the <span
-                                class="text-accent">gamification</span> of educational platforms.
-                        </p>
-                        <p class="mb-4">
-                            My role as <span class="text-accent">President of the Faculty of Engineering (FICA)</span>
-                            has allowed me to develop exceptional leadership skills, culminating in the organization of
-                            a Hackathon for over 100 students focused on the UN's Sustainable Development Goals.
-                        </p>
-                        <p>
-                            Furthermore, my commitment to gender equity in STEM is reflected in my participation as a
-                            <span class="text-accent">mentor at the STEMHer Educathon</span>, an experience that filled
-                            me with pride and reaffirmed my purpose of building a more inclusive technological future.
-                        </p>
-                    </div>
-                    <div class="md:col-span-2 flex items-center justify-center">
-                        <div
-                            class="w-64 h-64 md:w-72 md:h-72 rounded-lg bg-[#112240] border-2 border-accent flex items-center justify-center">
-                            <p class="text-center text-[#8892b0]"><img src="static/img/FotoCV.png"
-                                    alt="Profile Picture"></p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Experience Section -->
-        <section id="experience" class="py-24">
-            <div class="reveal">
-                <h2 class="text-3xl font-bold flex items-center mb-12"><span
-                        class="text-accent mr-3 text-2xl">02.</span>Experience & Education</h2>
-                <div class="max-w-3xl mx-auto">
-                    <!-- Timeline Start -->
-                    <div class="relative">
-                        <!-- Item 1: Diners Club -->
-                        <div class="timeline-item">
-                            <div class="timeline-dot"></div>
-                            <h3 class="text-xl font-bold text-accent">Fraud Analysis Internship</h3>
-                            <p class="font-semibold text-[#ccd6f6]">Diners Club del Ecuador <span
-                                    class="text-sm text-[#8892b0] ml-2">2025 - Present</span></p>
-                            <p class="mt-2 text-[#8892b0]">Learning and applying data analysis, statistics, and Machine
-                                Learning techniques for fraud identification and prevention. Developed data
-                                visualization dashboards.</p>
-                        </div>
-                        <!-- Item 2: President FICA -->
-                        <div class="timeline-item">
-                            <div class="timeline-dot"></div>
-                            <h3 class="text-xl font-bold text-accent">Faculty President (FICA)</h3>
-                            <p class="font-semibold text-[#ccd6f6]">Universidad de las Américas <span
-                                    class="text-sm text-[#8892b0] ml-2">2024 - 2025</span></p>
-                            <p class="mt-2 text-[#8892b0]">Student leadership and representation. Organized the "FICA
-                                Hackathon for the SDGs," with over 100 participants, focused on solutions for a
-                                sustainable future.</p>
-                        </div>
-                        <!-- Item 3: Education -->
-                        <div class="timeline-item">
-                            <div class="timeline-dot"></div>
-                            <h3 class="text-xl font-bold text-accent">Software Engineering</h3>
-                            <p class="font-semibold text-[#ccd6f6]">Universidad de las Américas <span
-                                    class="text-sm text-[#8892b0] ml-2">7th Semester Student</span></p>
-                            <p class="mt-2 text-[#8892b0]">Solid academic background with an outstanding GPA
-                                (9.43/10). Focused on development, software architecture, and new technologies.</p>
-                        </div>
-                        <!-- Item 4: Hackathon USFQ -->
-                        <div class="timeline-item">
-                            <div class="timeline-dot"></div>
-                            <h3 class="text-xl font-bold text-accent">1st Place - "Interact2Hack" Hackathon</h3>
-                            <p class="font-semibold text-[#ccd6f6]">Universidad San Francisco de Quito <span
-                                    class="text-sm text-[#8892b0] ml-2">March 2025</span></p>
-                            <p class="mt-2 text-[#8892b0]">Won first prize in the university category for developing an
-                                innovative video game in a 24-hour challenge.</p>
-                        </div>
-                        <!-- Item 5: Mentor WARMI -->
-                        <div class="timeline-item">
-                            <div class="timeline-dot"></div>
-                            <h3 class="text-xl font-bold text-accent">Mentor at STEMHer Educathon</h3>
-                            <p class="font-semibold text-[#ccd6f6]">WARMI & Codeis <span
-                                    class="text-sm text-[#8892b0] ml-2">2025</span></p>
-                            <p class="mt-2 text-[#8892b0]">Mentored teams of young women in developing technological
-                                solutions, promoting equity and inclusion in the engineering field.</p>
-                        </div>
-                    </div>
-                    <!-- Timeline End -->
-                </div>
-            </div>
-        </section>
-
-        <!-- Projects Section -->
-        <section id="projects" class="py-24">
-            <div class="reveal">
-                <h2 class="text-3xl font-bold flex items-center mb-12"><span
-                        class="text-accent mr-3 text-2xl">03.</span>Featured Projects</h2>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-
-                    <!-- Project 1: Cyber Grid -->
-                    <div class="card rounded-lg p-6 flex flex-col justify-between lg:col-span-2">
-                        <div>
-                            <div class="flex justify-between items-center mb-4">
-                                <i data-lucide="shield-check" class="text-accent"></i>
-                                <a href="https://github.com/G4B0CM?tab=repositories" target="_blank"
-                                    class="text-[#8892b0] hover:text-accent transition-colors"><i
-                                        data-lucide="github"></i></a>
-                            </div>
-                            <h3 class="text-xl font-bold text-[#ccd6f6] mb-2">Cyber Grid: Quantitative Risk Analysis
-                            </h3>
-                            <p class="text-[#8892b0] mb-4">
-                                A system based on microservices and event-driven architecture that performs a
-                                quantitative risk analysis of digital assets. It uses a proprietary methodology to
-                                calculate value and risk exposure based on the user's domain and risk appetite.
-                            </p>
-                        </div>
-                        <div class="flex flex-wrap gap-2 text-sm text-[#8892b0] mt-4">
-                            <span class="bg-[#233554] px-2 py-1 rounded">Microservices</span>
-                            <span class="bg-[#233554] px-2 py-1 rounded">Event-Driven</span>
-                            <span class="bg-[#233554] px-2 py-1 rounded">Python</span>
-                            <span class="bg-[#233554] px-2 py-1 rounded">Cybersecurity</span>
-                        </div>
-                    </div>
-
-                    <!-- Project 2: Hackathon Game -->
-                    <div class="card rounded-lg p-6 flex flex-col justify-between">
-                        <div>
-                            <div class="flex justify-between items-center mb-4">
-                                <i data-lucide="gamepad-2" class="text-accent"></i>
-                                <a href="https://github.com/G4B0CM" target="_blank"
-                                    class="text-[#8892b0] hover:text-accent transition-colors"><i
-                                        data-lucide="github"></i></a>
-                            </div>
-                            <h3 class="text-xl font-bold text-[#ccd6f6] mb-2">Hackathon-Winning Video Game</h3>
-                            <p class="text-[#8892b0] mb-4">
-                                A video game prototype developed in 24 hours that led us to win first place in the
-                                "Interact2Hack" hackathon at USFQ.
-                            </p>
-                        </div>
-                        <div class="flex flex-wrap gap-2 text-sm text-[#8892b0] mt-4">
-                            <span class="bg-[#233554] px-2 py-1 rounded">C#</span>
-                            <span class="bg-[#233554] px-2 py-1 rounded">Unity</span>
-                            <span class="bg-[#233554] px-2 py-1 rounded">Game Design</span>
-                        </div>
-                    </div>
-
-                    <!-- Project 3: Order Management -->
-                    <div class="card rounded-lg p-6 flex flex-col justify-between">
-                        <div>
-                            <div class="flex justify-between items-center mb-4">
-                                <i data-lucide="message-circle" class="text-accent"></i>
-                                <a href="https://github.com/G4B0CM" target="_blank"
-                                    class="text-[#8892b0] hover:text-accent transition-colors"><i
-                                        data-lucide="github"></i></a>
-                            </div>
-                            <h3 class="text-xl font-bold text-[#ccd6f6] mb-2">WhatsApp Order System</h3>
-                            <p class="text-[#8892b0] mb-4">
-                                A web application that integrates the WhatsApp API to manage orders automatically,
-                                developed with Java.
-                            </p>
-                        </div>
-                        <div class="flex flex-wrap gap-2 text-sm text-[#8892b0] mt-4">
-                            <span class="bg-[#233554] px-2 py-1 rounded">Java</span>
-                            <span class="bg-[#233554] px-2 py-1 rounded">REST API</span>
-                            <span class="bg-[#233554] px-2 py-1 rounded">Web</span>
-                        </div>
-                    </div>
-
-                    <!-- Certifications -->
-                    <div class="card rounded-lg p-6 flex flex-col justify-between lg:col-span-2">
-                        <div>
-                            <div class="flex justify-between items-center mb-4">
-                                <i data-lucide="award" class="text-accent"></i>
-                                <a href="https://drive.google.com/drive/folders/1Jz6BeVvQRxF56KxRJ4avgl22H--s7sdf?usp=sharing"
-                                    target="_blank" class="text-[#8892b0] hover:text-accent transition-colors"><i
-                                        data-lucide="external-link"></i></a>
-                            </div>
-                            <h3 class="text-xl font-bold text-[#ccd6f6] mb-2">+25 Professional Certifications</h3>
-                            <p class="text-[#8892b0] mb-4">
-                                Over 25 courses completed on platforms like Udemy, Coursera, and edX, covering areas
-                                such as web development, cybersecurity, artificial intelligence, gamification, and more.
-                            </p>
-                        </div>
-                        <div class="flex flex-wrap gap-2 text-sm text-[#8892b0] mt-4">
-                            <span class="bg-[#233554] px-2 py-1 rounded">Continuous Learning</span>
-                            <span class="bg-[#233554] px-2 py-1 rounded">Multi-disciplinary</span>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- Skills & Stats Section -->
-        <section id="skills" class="py-24">
-            <div class="reveal">
-                <h2 class="text-3xl font-bold flex items-center mb-12"><span
-                        class="text-accent mr-3 text-2xl">04.</span>Skills & Statistics</h2>
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-                    <!-- Languages & Technologies -->
-                    <div>
-                        <h3 class="text-2xl font-bold text-[#ccd6f6] mb-6">Languages & Technologies</h3>
-                        <div class="space-y-4">
-                            <div>
-                                <h4 class="text-lg font-semibold text-accent mb-2">Proficient</h4>
-                                <div class="flex flex-wrap gap-4">
-                                    <div class="flex items-center space-x-2 text-lg"><i data-lucide="code"
-                                            class="text-accent"></i><span>Python</span></div>
-                                    <div class="flex items-center space-x-2 text-lg"><i data-lucide="code"
-                                            class="text-accent"></i><span>Java</span></div>
-                                    <div class="flex items-center space-x-2 text-lg"><i data-lucide="code"
-                                            class="text-accent"></i><span>JavaScript</span></div>
-                                    <div class="flex items-center space-x-2 text-lg"><i data-lucide="code"
-                                            class="text-accent"></i><span>C#</span></div>
-                                    <div class="flex items-center space-x-2 text-lg"><i data-lucide="code"
-                                            class="text-accent"></i><span>C</span></div>
-                                </div>
-                            </div>
-                            <div>
-                                <h4 class="text-lg font-semibold text-accent mb-2">Learning & Exploring</h4>
-                                <div class="flex flex-wrap gap-4">
-                                    <div class="flex items-center space-x-2 text-lg"><i data-lucide="code"
-                                            class="text-accent"></i><span>Go</span></div>
-                                    <div class="flex items-center space-x-2 text-lg"><i data-lucide="code"
-                                            class="text-accent"></i><span>Rust</span></div>
-                                    <div class="flex items-center space-x-2 text-lg"><i data-lucide="code"
-                                            class="text-accent"></i><span>React</span></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Graph -->
-                    <div class="card p-6 rounded-lg">
-                        <h3 class="text-xl font-bold text-center text-[#ccd6f6] mb-4">GitHub Statistics (Simulated)
-                        </h3>
-                        <canvas id="languageChart"></canvas>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Contact Section -->
-        <section id="contact" class="py-24 text-center">
-            <div class="reveal">
-                <h2 class="text-3xl font-bold flex items-center justify-center mb-4"><span
-                        class="text-accent mr-3 text-2xl">05.</span>What's Next?</h2>
-                <h3 class="text-4xl md:text-5xl font-black text-[#ccd6f6] mb-4">Get In Touch</h3>
-                <p class="max-w-xl mx-auto text-lg text-[#8892b0] mb-8">
-                    I'm always open to new opportunities, collaborations, and challenges. If you have a project in
-                    mind or just want to talk about technology, feel free to reach out!
-                </p>
-                <a href="mailto:gabriel1302cm@gmail.com"
-                    class="inline-block px-8 py-4 border-2 border-accent text-accent text-lg rounded-md hover:bg-accent hover:text-[#0a192f] transition-colors">
-                    Let's Talk!
-                </a>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- Footer -->
-    <footer class="py-8">
-        <div class="flex justify-center items-center space-x-6 mb-4">
-            <a href="https://github.com/G4B0CM" target="_blank"
-                class="text-[#8892b0] hover:text-accent transition-colors"><i data-lucide="github"
-                    class="w-6 h-6"></i></a>
-            <a href="https://www.linkedin.com/in/gabriel-calderon-matute-50bb422b5/" target="_blank"
-                class="text-[#8892b0] hover:text-accent transition-colors"><i data-lucide="linkedin"
-                    class="w-6 h-6"></i></a>
-            <a href="mailto:gabriel1302cm@gmail.com" class="text-[#8892b0] hover:text-accent transition-colors"><i
-                    data-lucide="mail" class="w-6 h-6"></i></a>
+    <!-- ============ ABOUT ============ -->
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <header class="section-head reveal">
+          <p class="kicker mono"><span class="dot"></span><span data-i18n="about.kicker">About</span></p>
+          <h2 data-i18n="about.title">A software engineer who fell for fraud.</h2>
+        </header>
+        <div class="about-body reveal">
+          <p data-i18n="about.p1">At work I moved a fraud team from spreadsheets and after-the-fact reviews to real-time observability, anomaly detection and automated alerts. My thesis goes one step further: a system that recommends anti-fraud rules and simulates their impact before they go live.</p>
+          <p data-i18n="about.p2">Outside work I like building things for people at scale. As Vice President of my university's student government, I ran a 71-person volunteer organization like a company, with roles, processes and data, and led apps used by thousands of students. I also run the university running club, because good teams are built off the screen too.</p>
         </div>
-        <p class="text-center text-sm text-[#8892b0]">Designed & Built by Gabriel Calderón</p>
-    </footer>
+        <ul class="facts reveal">
+          <li><span class="mono fact-k" data-i18n="facts.k1">Based in</span><span data-i18n="facts.v1">Quito, Ecuador · UTC−5</span></li>
+          <li><span class="mono fact-k" data-i18n="facts.k2">Graduating</span><span data-i18n="facts.v2">Feb 2027 · GPA 9.39/10</span></li>
+          <li><span class="mono fact-k" data-i18n="facts.k3">English</span><span data-i18n="facts.v3">B2, working toward C1</span></li>
+          <li><span class="mono fact-k" data-i18n="facts.k4">Looking for</span><span data-i18n="facts.v4">Remote · Data/ML · Fraud Analytics</span></li>
+        </ul>
+      </div>
+    </section>
 
+    <!-- ============ EXPERIENCE ============ -->
+    <section class="section section-soft" id="experience">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker mono"><span class="dot"></span><span data-i18n="exp.kicker">Experience</span></p>
+          <h2 data-i18n="exp.title">From reactive to proactive fraud monitoring.</h2>
+        </header>
 
-    <script>
-        // Executes when the DOM is fully loaded
-        document.addEventListener('DOMContentLoaded', () => {
-            // Initialize Lucide Icons
-            lucide.createIcons();
+        <article class="job reveal">
+          <div class="job-meta">
+            <h3 data-i18n="exp.role">Fraud Analytics Trainee</h3>
+            <p class="muted" data-i18n="exp.org">Financial services company · Ecuador</p>
+            <p class="mono date" data-i18n="exp.date">2025 – Present</p>
+          </div>
 
-            // Mobile menu
-            const mobileMenuButton = document.getElementById('mobile-menu-button');
-            const mobileMenu = document.getElementById('mobile-menu');
-            mobileMenuButton.addEventListener('click', () => {
-                mobileMenu.classList.toggle('hidden');
-            });
+          <div class="before-after">
+            <div class="ba ba-before">
+              <p class="mono ba-k" data-i18n="exp.before">Before</p>
+              <ul>
+                <li data-i18n="exp.b1">Monitoring in spreadsheets</li>
+                <li data-i18n="exp.b2">Alerts found up to 36 h later</li>
+                <li data-i18n="exp.b3">Hours of manual work every week</li>
+              </ul>
+            </div>
+            <svg class="ba-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            <div class="ba ba-after">
+              <p class="mono ba-k" data-i18n="exp.after">Now</p>
+              <ul>
+                <li data-i18n="exp.a1">Live observability of transactional behavior</li>
+                <li data-i18n="exp.a2">Anomalies flagged in 5 minutes</li>
+                <li data-i18n="exp.a3">112+ h/week fully automated</li>
+              </ul>
+            </div>
+          </div>
 
-            // Hide header on scroll down, show on scroll up
-            let lastScrollTop = 0;
-            const header = document.getElementById('header');
-            window.addEventListener('scroll', function () {
-                let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-                if (scrollTop > lastScrollTop && scrollTop > 100) {
-                    // Scroll Down
-                    header.style.top = '-100px';
-                } else {
-                    // Scroll Up
-                    header.style.top = '0';
-                }
-                lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
-            });
+          <ul class="job-points">
+            <li data-i18n="exp.p1">Replaced spreadsheet-based monitoring with an observability dashboard for transactional behavior.</li>
+            <li data-i18n="exp.p2">Built anomaly detection and automated alerting: detection time dropped from up to <strong>36 hours to 5 minutes</strong>, and decision time followed.</li>
+            <li data-i18n="exp.p3">Automated team processes that took hours down to seconds, removing <strong>112+ hours/week</strong> of manual work.</li>
+          </ul>
+          <ul class="tags">
+            <li>Python</li><li>Polars</li><li>SQL</li><li>ETL</li><li data-i18n="tag.anomaly">Anomaly detection</li><li>Dashboards</li>
+          </ul>
+        </article>
 
-            // ScrollReveal configuration
-            ScrollReveal().reveal('.reveal', {
-                delay: 200,
-                distance: '50px',
-                duration: 800,
-                easing: 'ease-in-out',
-                origin: 'bottom',
-                reset: false
-            });
+        <article class="edu reveal">
+          <div>
+            <h3 data-i18n="edu.title">B.Sc. Software Engineering</h3>
+            <p class="muted">Universidad de las Américas (UDLA) · Quito</p>
+          </div>
+          <p class="mono edu-gpa">GPA 9.39<small>/10</small></p>
+          <p class="mono date" data-i18n="edu.date">Graduating Feb 2027</p>
+        </article>
+      </div>
+    </section>
 
-            // Chart.js configuration
-            const ctx = document.getElementById('languageChart').getContext('2d');
-            const languageChart = new Chart(ctx, {
-                type: 'doughnut',
-                data: {
-                    labels: ['Python', 'Java', 'JavaScript', 'C#', 'C/C++'],
-                    datasets: [{
-                        label: 'Language Distribution',
-                        // Simulated data based on your projects. You can adjust these!
-                        data: [35, 30, 20, 10, 5],
-                        backgroundColor: [
-                            'rgba(100, 255, 218, 0.8)', // accent
-                            'rgba(100, 255, 218, 0.6)',
-                            'rgba(100, 255, 218, 0.4)',
-                            'rgba(100, 255, 218, 0.3)',
-                            'rgba(100, 255, 218, 0.2)'
-                        ],
-                        borderColor: [
-                            '#64ffda',
-                        ],
-                        borderWidth: 1
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    plugins: {
-                        legend: {
-                            position: 'top',
-                            labels: {
-                                color: '#ccd6f6' // Legend text color
-                            }
-                        },
-                        title: {
-                            display: false,
-                        }
-                    }
-                }
-            });
-        });
-    </script>
+    <!-- ============ PROJECTS ============ -->
+    <section class="section" id="projects">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker mono"><span class="dot"></span><span data-i18n="proj.kicker">Selected work</span></p>
+          <h2 data-i18n="proj.title">Problems I've taken on, and what changed.</h2>
+        </header>
 
+        <div class="projects">
+          <!-- 01 Thesis -->
+          <article class="case reveal">
+            <div class="case-top">
+              <span class="mono case-n">01</span>
+              <span class="role-chip" data-i18n="proj1.role">Thesis · Product Owner</span>
+            </div>
+            <h3 data-i18n="proj1.title">Anti-fraud rule recommender</h3>
+            <dl class="case-body">
+              <dt data-i18n="case.problem">Problem</dt>
+              <dd data-i18n="proj1.problem">Fraud teams tune blocking rules by intuition, and every bad rule either lets fraud through or blocks good customers.</dd>
+              <dt data-i18n="case.did">What I did</dt>
+              <dd data-i18n="proj1.did">Product Owner of a two-person team. I defined the product, backlog and experiments for a system that recommends anti-fraud rules and simulates their effect on a transaction authorizer before deployment. Synthetic data only.</dd>
+            </dl>
+            <ul class="tags">
+              <li>Python</li><li>Polars</li><li>DuckDB</li><li>scikit-learn</li><li>FastAPI</li><li>Streamlit</li><li>Scrum · Jira</li>
+            </ul>
+          </article>
+
+          <!-- 02 Fiestas de Quito -->
+          <article class="case reveal">
+            <div class="case-top">
+              <span class="mono case-n">02</span>
+              <span class="role-chip" data-i18n="proj2.role">Lead</span>
+            </div>
+            <h3 data-i18n="proj2.title">Fiestas de Quito event platform</h3>
+            <dl class="case-body">
+              <dt data-i18n="case.problem">Problem</dt>
+              <dd data-i18n="proj2.problem">Event sign-ups ran on plain Google Forms, with no restrictions, no terms of use and no way to verify payments.</dd>
+              <dt data-i18n="case.did">What I did</dt>
+              <dd data-i18n="proj2.did">Built a fully themed platform that centralizes the event's logistics: payment receipt validation, <strong>OCR-based duplicate receipt detection</strong>, anti-abuse policies and an <strong>auditable online raffle</strong> with transparent verification.</dd>
+            </dl>
+            <ul class="tags">
+              <li>OCR</li><li data-i18n="tag.antiabuse">Anti-abuse rules</li><li data-i18n="tag.audit">Auditable raffle</li>
+            </ul>
+          </article>
+
+          <!-- 03 Operación Pantera -->
+          <article class="case reveal">
+            <div class="case-top">
+              <span class="mono case-n">03</span>
+              <span class="role-chip" data-i18n="proj3.role">Lead</span>
+            </div>
+            <h3 data-i18n="proj3.title">Operación Pantera: gamified onboarding rally</h3>
+            <dl class="case-body">
+              <dt data-i18n="case.problem">Problem</dt>
+              <dd data-i18n="proj3.problem">Freshman inductions were long talks that new students forgot by the next day.</dd>
+              <dt data-i18n="case.did">What I did</dt>
+              <dd data-i18n="proj3.did">Led a web app for a gamified survival rally. Students scan a QR code and log in, are instantly assigned to a squad and a mentor, and complete 10 on-campus stations while organizers track groups and scores live.</dd>
+              <dt data-i18n="case.impact">Scale</dt>
+              <dd data-i18n="proj3.impact">Built for a roster of <strong>2,874 students and 185 mentors</strong>.</dd>
+            </dl>
+            <ul class="tags">
+              <li>Next.js</li><li>Supabase</li><li>Vercel</li><li>Playwright</li><li data-i18n="tag.agents">AI-agent-assisted dev</li>
+            </ul>
+          </article>
+
+          <!-- 04 Summit -->
+          <article class="case reveal">
+            <div class="case-top">
+              <span class="mono case-n">04</span>
+              <span class="role-chip" data-i18n="proj4.role">Product / Project Manager</span>
+            </div>
+            <h3 data-i18n="proj4.title">Business Summit digital passport</h3>
+            <dl class="case-body">
+              <dt data-i18n="case.problem">Problem</dt>
+              <dd data-i18n="proj4.problem">A career summit with <strong>20 of the country's largest companies</strong> had no visibility into how students moved through the event.</dd>
+              <dt data-i18n="case.did">What I did</dt>
+              <dd data-i18n="proj4.did">Wrote the requirements and managed the development team behind a digital passport that tracked foot traffic, identified the most visited companies and showed students job opportunities in real time. I also designed the volunteer operation so every area ran in parallel.</dd>
+            </dl>
+            <ul class="tags">
+              <li data-i18n="tag.req">Requirements</li><li data-i18n="tag.pm">Product management</li><li>Next.js</li><li>Supabase</li><li>Vercel</li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Secundario -->
+        <a class="side-project reveal" href="https://github.com/G4B0CM/FCORE-Project" target="_blank" rel="noopener">
+          <div>
+            <p class="mono side-k" data-i18n="proj5.k">Open source · In development</p>
+            <h3>FCORE: fraud detection core</h3>
+            <p class="muted" data-i18n="proj5.desc">A fraud detection platform simulating a real banking scenario, built on Clean Architecture with JWT auth and role-based access. Rules and ML scoring are on the roadmap.</p>
+          </div>
+          <span class="side-link" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ LEADERSHIP ============ -->
+    <section class="section section-soft" id="leadership">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker mono"><span class="dot"></span><span data-i18n="lead.kicker">Leadership & community</span></p>
+          <h2 data-i18n="lead.title">I like building teams as much as building software.</h2>
+        </header>
+
+        <ol class="timeline">
+          <li class="tl-item reveal">
+            <p class="mono date" data-i18n="lead1.date">Nov 2025 – Jan 2027</p>
+            <h3 data-i18n="lead1.role">Vice President, Student Government</h3>
+            <p class="muted">ASEUDLA · Universidad de las Américas</p>
+            <p data-i18n="lead1.desc">Turned a volunteer council into an organization that runs like a company: role and responsibility design (RACI), process mapping, a project lifecycle with approval gates, shared databases and feedback systems for a <strong>71-person team</strong>. Led apps that elevated events with <strong>3,000+ attendees</strong>.</p>
+          </li>
+          <li class="tl-item reveal">
+            <p class="mono date" data-i18n="lead2.date">2024 – Nov 2025</p>
+            <h3 data-i18n="lead2.role">President, Faculty of Engineering & Applied Sciences</h3>
+            <p class="muted">FICA · Universidad de las Américas</p>
+            <p data-i18n="lead2.desc">Organized the FICA Hackathon for the UN Sustainable Development Goals with <strong>100+ participants</strong>.</p>
+          </li>
+          <li class="tl-item reveal">
+            <p class="mono date" data-i18n="lead3.date">Present</p>
+            <h3 data-i18n="lead3.role">President, UDLA Running Club</h3>
+            <p data-i18n="lead3.desc">Built a <strong>400-member</strong> community that averages about 50 runners per session, and I run it with data: a survey of 71 members reshaped our schedules, routes and pace groups.</p>
+            <div class="mini-bars" role="img" aria-label="Survey of 71 members: 39% wanted a beginner 3 km group; 86% asked for a new route every month." data-i18n-attr="aria-label:lead3.chart">
+              <div class="bar-row">
+                <span class="bar-label" data-i18n="lead3.b1">Want a new route every month</span>
+                <span class="bar"><span class="bar-fill" style="--v:86%"></span></span>
+                <span class="mono bar-val">86%</span>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label" data-i18n="lead3.b2">Asked for a beginner 3 km group</span>
+                <span class="bar"><span class="bar-fill" style="--v:39%"></span></span>
+                <span class="mono bar-val">39%</span>
+              </div>
+            </div>
+          </li>
+          <li class="tl-item reveal">
+            <p class="mono date">2025</p>
+            <h3 data-i18n="lead4.role">Mentor, STEMHer Educathon</h3>
+            <p class="muted">WARMI & Codeis</p>
+            <p data-i18n="lead4.desc">Mentored teams of young women building tech solutions, promoting women's leadership in STEM.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ SKILLS / AWARDS / CERTS ============ -->
+    <section class="section" id="skills">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker mono"><span class="dot"></span><span data-i18n="skills.kicker">Toolkit</span></p>
+          <h2 data-i18n="skills.title">What I work with.</h2>
+        </header>
+
+        <div class="skills-grid">
+          <div class="skill-group reveal">
+            <h3>Data & ML</h3>
+            <ul class="tags"><li>Python</li><li>Polars</li><li>SQL</li><li>ETL</li><li data-i18n="tag.anomaly">Anomaly detection</li><li>scikit-learn</li><li>DuckDB</li><li>Dashboards</li></ul>
+          </div>
+          <div class="skill-group reveal">
+            <h3>AI Engineering</h3>
+            <ul class="tags"><li data-i18n="tag.llm">LLM agents</li><li data-i18n="tag.multi">Multi-agent workflows</li><li data-i18n="tag.par">Parallelism</li><li>Claude Code</li></ul>
+          </div>
+          <div class="skill-group reveal">
+            <h3 data-i18n="skills.g3">Product & Delivery</h3>
+            <ul class="tags"><li>Product Owner</li><li>Scrum</li><li>Jira</li><li data-i18n="tag.req">Requirements</li><li data-i18n="tag.process">Process mapping</li><li>RACI</li></ul>
+          </div>
+          <div class="skill-group reveal">
+            <h3>Web</h3>
+            <ul class="tags"><li>Next.js</li><li>FastAPI</li><li>Supabase</li><li>Vercel</li></ul>
+          </div>
+        </div>
+
+        <div class="split">
+          <div class="reveal">
+            <h3 class="list-title" data-i18n="awards.title">Awards</h3>
+            <ul class="plain-list">
+              <li>
+                <p class="li-title" data-i18n="awards.1t">1st Place, Interact2Hack</p>
+                <p class="muted" data-i18n="awards.1d">Universidad San Francisco de Quito · Mar 2025. Built a video game in 24 hours (university category).</p>
+              </li>
+              <li>
+                <p class="li-title" data-i18n="awards.2t">Mentor recognition, STEMHer Educathon 2025</p>
+                <p class="muted">WARMI & Codeis</p>
+              </li>
+            </ul>
+          </div>
+          <div class="reveal">
+            <h3 class="list-title" data-i18n="certs.title">Certifications</h3>
+            <ul class="plain-list">
+              <li>
+                <p class="li-title">Software Architecture & Design of Modern Large Scale Systems</p>
+                <p class="muted">Udemy · Jul 2025</p>
+              </li>
+              <li>
+                <a class="li-link" href="https://coursera.org/verify/E7F8CUNT6JSU" target="_blank" rel="noopener">
+                  <p class="li-title">Design Thinking and Global Startup</p>
+                  <p class="muted">KAIST · Coursera · May 2024</p>
+                </a>
+              </li>
+              <li>
+                <a class="li-link" href="https://coursera.org/verify/P47RGJWQGT7Q" target="_blank" rel="noopener">
+                  <p class="li-title">Software Processes and Agile Practices</p>
+                  <p class="muted">University of Alberta · Coursera · Nov 2022</p>
+                </a>
+              </li>
+            </ul>
+            <a class="text-link" href="https://drive.google.com/drive/folders/1Jz6BeVvQRxF56KxRJ4avgl22H--s7sdf?usp=sharing" target="_blank" rel="noopener">
+              <span data-i18n="certs.more">See 25+ more certificates</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section contact" id="contact">
+      <div class="container">
+        <div class="contact-card reveal">
+          <p class="kicker mono kicker-on-grad"><span class="dot"></span><span data-i18n="contact.kicker">What's next</span></p>
+          <h2 data-i18n="contact.title">If you're fighting fraud with data, let's talk.</h2>
+          <p data-i18n="contact.sub">I'm looking for a remote role in Data/ML or Fraud Analytics. I reply within a day.</p>
+          <div class="contact-ctas">
+            <a class="btn btn-light btn-lg" href="mailto:gabriel1302cm@gmail.com">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+              gabriel1302cm@gmail.com
+            </a>
+            <a class="btn btn-outline-light btn-lg" href="https://www.linkedin.com/in/gabriel-calderon-matute-50bb422b5/" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="muted">© <span id="year">2026</span> Gabriel Calderón · <span data-i18n="footer.made">Designed & built by me</span></p>
+      <div class="footer-links">
+        <a href="https://github.com/G4B0CM" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/in/gabriel-calderon-matute-50bb422b5/" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/></svg>
+        </a>
+        <a href="mailto:gabriel1302cm@gmail.com" aria-label="Email">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="static/js/i18n.js"></script>
+  <script src="static/js/main.js"></script>
 </body>
-
 </html>
