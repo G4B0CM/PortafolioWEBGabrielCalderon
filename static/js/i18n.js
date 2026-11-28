@@ -29,7 +29,7 @@ window.I18N_ES = {
   "impact.m5": "personas en el equipo de gobierno estudiantil que ayudé a organizar",
 
   "about.kicker": "Sobre mí",
-  "about.title": "Un ingeniero de software que se enamoró del fraude.",
+  "about.title": "Un ingeniero de software que se enamoró del <em>fraude</em>.",
   "about.p1": "En el trabajo llevé a un equipo de fraude de los Excel y las revisiones a posteriori a observabilidad en tiempo real, detección de anomalías y alertas automáticas. Mi tesis va un paso más allá: un sistema que recomienda reglas antifraude y simula su impacto antes de ponerlas en producción.",
   "about.p2": "Fuera del trabajo me gusta construir cosas para muchas personas. Como Vicepresidente del gobierno estudiantil de mi universidad, manejé una organización de 71 voluntarios como una empresa, con roles, procesos y datos, y lideré apps que usaron miles de estudiantes. También presido el club de running de la U, porque los buenos equipos también se construyen fuera de la pantalla.",
   "facts.k1": "Desde",
@@ -129,7 +129,7 @@ window.I18N_ES = {
   "certs.more": "Ver más de 25 certificados",
 
   "contact.kicker": "Lo que sigue",
-  "contact.title": "Si estás combatiendo el fraude con datos, hablemos.",
+  "contact.title": "Si estás combatiendo el fraude con datos, <em>hablemos.</em>",
   "contact.sub": "Busco un rol remoto en Data/ML o Fraud Analytics. Respondo en menos de un día.",
   "footer.made": "Diseñado y construido por mí"
 };

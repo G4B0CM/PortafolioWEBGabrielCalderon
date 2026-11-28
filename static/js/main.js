@@ -48,13 +48,13 @@
 
   /* ---------- Tema ---------- */
   var themeBtn = document.getElementById('theme-toggle');
-  var mq = window.matchMedia('(prefers-color-scheme: dark)');
+  // Oscuro por defecto; el claro solo se activa con el botón.
   function currentTheme() {
-    return root.getAttribute('data-theme') || (mq.matches ? 'dark' : 'light');
+    return root.dataset.theme === 'light' ? 'light' : 'dark';
   }
   if (themeBtn) themeBtn.addEventListener('click', function () {
     var next = currentTheme() === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
+    root.dataset.theme = next;
     store('theme', next);
   });
 

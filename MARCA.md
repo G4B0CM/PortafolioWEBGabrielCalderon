@@ -1,37 +1,40 @@
-# Marca: Gabriel Calderón (marca personal)
+# Marca: Gabriel Calderón (marca personal) · Paleta Noir
 
 Idea central: **joven pero capaz**. Señal clara en medio del ruido: un analista de fraude que detecta la anomalía a
-tiempo. Azules profundos que dan confianza, cian que da energía, mucho blanco para respirar.
+tiempo. Negro profundo que da seriedad, verde lima que da energía y cian como la señal que alerta.
 
 ## Color
 Tokens en `static/css/styles.css` (`:root`). Fuera de ese bloque, nunca colores literales.
+Tema **oscuro por defecto** (no sigue al sistema); el claro solo se activa con el botón (`data-theme="light"`).
 
-| Token | Claro | Oscuro | Uso |
+| Token | Oscuro (defecto) | Claro | Uso |
 |---|---|---|---|
-| `--bg` | `#FFFFFF` | `#071226` | Fondo |
-| `--bg-soft` | `#F3F7FC` | `#0B1A33` | Bandas alternas |
-| `--surface` | `#FFFFFF` | `#0E1F3D` | Tarjetas |
-| `--line` | `#DDE6F1` | `#1C3157` | Bordes, divisores |
-| `--ink` | `#0A1A3A` | `#EAF2FF` | Texto principal, titulares |
-| `--ink-2` | `#45536E` | `#A3B3CF` | Texto secundario |
-| `--brand` | `#1E4FD8` | `#6B97FF` | CTAs, enlaces, marca |
-| `--cyan` | `#00B8D9` | `#22D3EE` | Acento decorativo, señal, foco |
-| `--cyan-ink` | `#00708A` | `#5EE3F5` | Cian cuando es texto (contraste AA) |
-
-- Temas: claro por defecto, oscuro con `prefers-color-scheme` y botón (`data-theme`).
-- Único gradiente permitido: `--grad` 135° de `--brand` a `--cyan` (CTA final, detalles de marca).
+| `--bg` | `#0A0A0B` | `#FAFAF7` | Fondo |
+| `--bg-soft` | `#111113` | `#F1F2EC` | Bandas alternas |
+| `--surface` | `#161618` | `#FFFFFF` | Tarjetas |
+| `--line` | `#26272A` | `#E1E3D8` | Bordes, divisores |
+| `--ink` | `#F4F5F0` | `#0B0B0C` | Texto principal, titulares |
+| `--ink-2` | `#A6A9A1` | `#4B4E46` | Texto secundario |
+| `--brand` | `#C6FF3D` (lima) | `#0B0B0C` (negro) | Relleno de CTAs y elementos de marca |
+| `--on-brand` | `#0A0A0B` | `#C6FF3D` | Texto sobre `--brand` |
+| `--brand-ink` | `#C6FF3D` | `#3A6A00` | Marca usada como texto (contraste AA) |
+| `--cyan` | `#22E1F0` | `#00C2D9` | La señal: puntos, foco, anomalía |
+| `--cyan-ink` | `#5CEBF5` | `#00707F` | Cian usado como texto |
+| `--grad` | lima → `#7CF29A` → cian | negro → `#18321F` | Único gradiente (CTA final, barras) |
+| `--on-grad` | `#0A0A0B` | `#C6FF3D` | Texto sobre el gradiente |
 
 ## Tipografía
-- Titulares: **Bricolage Grotesque** 600–800 (personalidad, cercano).
-- Cuerpo e interfaz: **Geist** 400–600.
+- Titulares: **League Spartan** 600–800 (Google Fonts). Geométrica, firme.
+- Acento itálico: **Instrument Serif Italic** solo para 1–2 palabras clave dentro de un titular (`<em>`), en
+  `--brand-ink`. Nunca en párrafos ni en frases completas.
+- Cuerpo e interfaz: **Clear Sans** 400/500/700 y 400 itálica (Intel, Apache 2.0), alojada en `static/fonts/`.
 - Datos, cifras y etiquetas: **Geist Mono** 500.
-- Prohibidas: Inter, Roboto, Arial como elección de diseño.
 
 ## Composición y patrones firma
-- **La señal**: una línea de transacciones con un pico marcado por un anillo cian. Es la firma; aparece en el hero y
-  como acento puntual, nunca como relleno.
-- Cifras en mono, grandes, con el "antes → después" (36 h → 5 min).
-- Radios: 10 px (controles), 18 px (tarjetas). Sombras suaves y azuladas, sin glow neón.
+- **La señal**: una línea de transacciones en lima con un pico marcado por un anillo cian. Es la firma; aparece en el
+  hero y en la imagen para compartir, nunca como relleno.
+- Cifras en mono, grandes, con el "antes → después" (~~36 h~~ → 5 min).
+- Radios: 10 px (controles), 18–24 px (tarjetas). Sombras profundas y neutras, sin glow neón.
 - Etiquetas de sección en mono, en mayúsculas pequeñas, con un punto cian.
 
 ## Movimiento
@@ -45,4 +48,6 @@ Tokens en `static/css/styles.css` (`:root`). Fuera de ese bloque, nunca colores 
 
 ## Iconos y logo
 - Iconos: SVG inline estilo Lucide, stroke 2, `currentColor`.
-- Logo: el nombre "Gabriel Calderón" en Bricolage Grotesque 700 con un punto cian pulsante (la señal en vivo).
+- Logo: "Gabriel Calderón" en League Spartan 700 con un punto cian pulsante (la señal en vivo). Favicon: "G" blanca
+  sobre negro con punto lima.
+- Imagen para compartir: `static/img/og.png` (1200×630), regenerar si cambia la marca.
