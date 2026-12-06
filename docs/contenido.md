@@ -3,6 +3,9 @@
 > Documento de trabajo. Todo lo que está aquí es lo que irá a la web; lo marcado con `[PENDIENTE]` no se publica
 > hasta tener el dato. Idioma por defecto: **EN**, con botón a **ES**.
 >
+> El texto publicado vive en `src/content.js`. Desde la versión React la página usa menos texto que este documento
+> y no tiene franja de cifras aparte.
+>
 > Reglas de confidencialidad: no se nombra al empleador; TITA se describe de forma genérica, sin repo,
 > coautor ni entidad; no se publican nombres de autoridades ni datos de estudiantes; Summit sin nombres de empresas.
 
@@ -25,18 +28,14 @@ Navegación: About · Impact · Experience · Projects · Leadership · Skills �
 - Eyebrow: `Data & ML · Fraud Prevention`
 - H1: **Gabriel Calderón**
 - Headline: I turn transaction data into decisions made in minutes, not days.
-- Sub: Fraud analytics trainee at a financial services company whose fraud team watches over ~70% of Ecuador's
-  credit card transactions. Final-semester Software Engineering student (GPA 9.39/10). Open to remote roles in
-  Data/ML and Fraud Analytics.
+- Sub: Fraud analytics trainee and final-semester Software Engineering student, open to remote roles.
 - CTAs: `Get in touch` · `LinkedIn` · `GitHub` · (`Download CV` → [PENDIENTE: PDF])
 
 **ES**
 - Eyebrow: `Data & ML · Prevención de fraude`
 - H1: **Gabriel Calderón**
 - Headline: Convierto datos transaccionales en decisiones que se toman en minutos, no en días.
-- Sub: Trainee de analítica de fraude en una empresa de servicios financieros cuyo equipo de fraude vigila cerca del
-  70% de las transacciones con tarjeta de crédito del Ecuador. Último semestre de Ingeniería de Software
-  (promedio 9.39/10). Disponible para trabajo remoto en Data/ML y Fraud Analytics.
+- Sub: Trainee de analítica de fraude y estudiante de último semestre de Software, disponible en remoto.
 - CTAs: `Hablemos` · `LinkedIn` · `GitHub` · (`Descargar CV` → [PENDIENTE])
 
 ---
@@ -47,7 +46,6 @@ Navegación: About · Impact · Experience · Projects · Leadership · Skills �
 |---|---|---|
 | **36 h → 5 min** | Fraud alert detection time | Tiempo de detección de alertas de fraude |
 | **112+ h/week** | Manual team work now fully automated | Horas semanales de trabajo manual, hoy automáticas |
-| **~70%** | of Ecuador's credit card transactions under the monitoring I helped rebuild | de las transacciones de crédito del país bajo el monitoreo que ayudé a rediseñar |
 | **3,000+** | Attendees at university events powered by apps I led | Asistentes en eventos universitarios con apps que lideré |
 | **71** | People in the student government team I helped organize | Personas en el equipo de gobierno estudiantil que ayudé a organizar |
 
@@ -128,7 +126,10 @@ Foto: `static/img/foto_actual.jpeg` (a confirmar en diseño).
 - *What I did*: Built a fully themed platform that centralizes the event's logistics: payment receipt validation,
   **OCR-based duplicate receipt detection**, anti-abuse policies and an **auditable online raffle** with
   transparent verification.
-- *Impact*: [PENDIENTE: el evento es el 4 de diciembre; registros, comprobantes validados, duplicados detectados].
+- *Impact*: **3,500+ people** across **3 simultaneous sub-events** on 3 campuses; budget of over **US$12,000**;
+  the site handled **1,400+ requests** on event day.
+- Detalle (no publicado): 70 personas en Colón, 1.200 en Granados y el resto en UDLA Park.
+- [PENDIENTE: comprobantes validados y duplicados detectados].
 - Tags: [PENDIENTE: stack] · OCR · Fraud-prevention logic
 - Repo privado → sin enlace (o se hace público).
 
@@ -138,6 +139,8 @@ Foto: `static/img/foto_actual.jpeg` (a confirmar en diseño).
 - *Qué hice*: una plataforma ambientada por completo en Fiestas de Quito que centraliza la logística: validación de
   comprobantes, **deduplicación de comprobantes con OCR**, políticas antiabuso y una **rifa online auditable** con
   verificación transparente.
+- *Impacto*: **más de 3.500 personas** en **3 subeventos simultáneos** en 3 campus; presupuesto de más de
+  **US$12.000**; la web soportó **más de 1.400 peticiones** el día del evento.
 
 ### 5.3 Operación Pantera: gamified onboarding rally · Lead
 **EN**

@@ -3,16 +3,21 @@
 Sitio personal estático (una página, bilingüe EN/ES) para conseguir un rol remoto en Data/ML y Fraud Analytics.
 Público: reclutadores del exterior. Publicado en GitHub Pages desde `main`.
 
+## Stack
+Vite + React 19 + Astryx (beta, versiones fijas en `package.json`). La figura del hero usa el motor Hairline.
+
 ## Comandos
-- Sin dependencias ni build: HTML, CSS y JS planos.
-- Desarrollo: `python -m http.server 8000` y abrir http://localhost:8000
-- Producción: push a `main` (GitHub Pages sirve la raíz).
+- `npm install` la primera vez (Node 22.13 o superior).
+- Desarrollo: `npm run dev`.
+- Producción: `npm run build` (genera `dist/` con el HTML en inglés prerenderizado); `npm run preview` para revisarlo.
+- Tema: tras editar `src/theme/noirTheme.ts`, `npm run theme` y commitear lo generado.
+- Despliegue: push a `main`; GitHub Actions publica `dist/` (Pages > Source: GitHub Actions).
 
 ## Estructura
-- `index.html`: contenido en inglés (texto por defecto y para SEO). Cada texto traducible lleva `data-i18n="clave"`.
-- `static/js/i18n.js`: diccionario ES con las mismas claves. Si cambias un texto en EN, actualiza su clave en ES.
-- `static/js/main.js`: tema, idioma, menú móvil y animaciones de aparición.
-- `static/css/styles.css`: tokens de marca en `:root` y estilos.
+- `src/App.jsx`: composición de la página. `src/content.js`: todo el texto, `en` y `es` con las mismas claves.
+- `src/styles.css`: composición. Colores, radios y fuentes salen de `src/theme/noirTheme.ts`.
+- `src/hairline/umbral.js`: la figura. `src/hairline/kernel.js` no se edita.
+- `index.html`: metadatos y SEO. `public/static/`: imágenes y fuentes.
 - `docs/contenido.md`: fuente de verdad del contenido. `MARCA.md`: fuente de verdad visual.
 
 ## Responsive: regla permanente
