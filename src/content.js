@@ -1,26 +1,26 @@
 // Todo el texto del sitio. Si cambias algo en `en`, actualiza la misma clave en `es`.
 // Fuente de verdad: docs/contenido.md.
 const en = {
-  title: 'Gabriel Calderón · Data & ML for Fraud Prevention',
-  desc: 'Fraud analytics, anomaly detection and automation for financial services. Software Engineer from Ecuador, open to remote roles.',
+  title: 'Gabriel Calderón · Data Science for Fraud Prevention',
+  desc: 'Data science for fraud: anomaly detection, model evaluation, Python and SQL. Software Engineering student from Ecuador, open to remote roles.',
   skip: 'Skip to content',
   nav: { experience: 'Experience', projects: 'Projects', about: 'About', leadership: 'Leadership', skills: 'Skills', contact: 'Contact' },
   ui: { home: 'Gabriel Calderón, home', menu: 'Open menu', nav: 'Navigation', lang: 'Language', toLight: 'Switch to light theme', toDark: 'Switch to dark theme' },
   hero: {
-    headline: ['I turn transaction data into decisions made in ', 'minutes', ', not days.'],
+    headline: ['Data science for fraud: from transaction data to alerts in ', 'minutes', '.'],
     sub: 'Fraud analytics trainee and final-semester Software Engineering student, open to remote roles.',
+    stack: 'Anomaly detection · Python · Polars · SQL · scikit-learn',
     cta: 'Get in touch',
     alt: 'Portrait of Gabriel Calderón',
   },
-  rule: {
-    label: 'A row of transactions in front of a rule rail: lower the rail and more of them are blocked.',
-    rest: 'Drag over it to set the rule',
-    blocked: (n) => `Blocks ${n} of 11`,
+  stack: {
+    label: 'A stack of 36 plates, one per hour of detection time, that presses down to a single plate as you scroll.',
+    caption: (v) => `Detection time: ${v}`,
   },
   exp: {
     title: 'From reactive to proactive fraud monitoring.',
     detection: 'Fraud alert detection time',
-    hours: 'of manual work a week, now automated',
+    hours: 'of manual work, now automated',
     unit: '/week',
     role: 'Fraud Analytics Trainee',
     org: 'Financial services company in Ecuador, 2025 to present. Its fraud team watches over a significant share of the country’s card transactions.',
@@ -31,13 +31,14 @@ const en = {
       ['Alerts found up to 36 hours later', 'Anomalies flagged and alerted in 5 minutes'],
       ['Processes that took hours', 'The same processes in seconds'],
     ],
-    stack: 'Python, Polars, SQL, ETL, anomaly detection, dashboards.',
+    stack: 'Anomaly detection with standard deviations, rules and trees. Python, Polars, SQL, ETL, dashboards.',
     degree: 'B.Sc. Software Engineering',
     school: 'Universidad de las Américas (UDLA), Quito',
     grad: 'GPA 9.39/10, graduating Feb 2027',
   },
   proj: {
     title: 'Problems I’ve taken on.',
+    other: 'Product and events',
     more: 'What I did',
     items: [
       {
@@ -114,7 +115,9 @@ const en = {
   skills: {
     title: 'What I work with.',
     groups: [
-      ['Data & ML', 'Python, Polars, SQL, ETL, anomaly detection, scikit-learn, DuckDB, dashboards'],
+      ['Anomaly detection', 'Standard deviations, rules and decision trees'],
+      ['Model evaluation', 'Training and comparing models with precision, recall and F1-score'],
+      ['Data', 'Python, Polars, SQL, ETL, scikit-learn, DuckDB, dashboards'],
       ['AI engineering', 'LLM agents, multi-agent workflows, parallelism, Claude Code'],
       ['Product & delivery', 'Product Owner, Scrum, Jira, requirements, process mapping, RACI'],
       ['Web', 'Next.js, FastAPI, Supabase, Vercel'],
@@ -132,26 +135,26 @@ const en = {
 };
 
 const es = {
-  title: 'Gabriel Calderón · Data & ML para prevención de fraude',
-  desc: 'Analítica de fraude, detección de anomalías y automatización para servicios financieros. Ingeniero de Software de Ecuador, disponible para trabajo remoto.',
+  title: 'Gabriel Calderón · Ciencia de datos para prevención de fraude',
+  desc: 'Ciencia de datos contra el fraude: detección de anomalías, evaluación de modelos, Python y SQL. Estudiante de Software de Ecuador, disponible en remoto.',
   skip: 'Ir al contenido',
   nav: { experience: 'Experiencia', projects: 'Proyectos', about: 'Sobre mí', leadership: 'Liderazgo', skills: 'Skills', contact: 'Contacto' },
   ui: { home: 'Gabriel Calderón, inicio', menu: 'Abrir menú', nav: 'Navegación', lang: 'Idioma', toLight: 'Cambiar a tema claro', toDark: 'Cambiar a tema oscuro' },
   hero: {
-    headline: ['Convierto datos transaccionales en decisiones que se toman en ', 'minutos', ', no en días.'],
+    headline: ['Ciencia de datos contra el fraude: de la transacción a la alerta en ', 'minutos', '.'],
     sub: 'Trainee de analítica de fraude y estudiante de último semestre de Software, disponible en remoto.',
+    stack: 'Detección de anomalías · Python · Polars · SQL · scikit-learn',
     cta: 'Hablemos',
     alt: 'Retrato de Gabriel Calderón',
   },
-  rule: {
-    label: 'Una fila de transacciones delante de la barra de una regla: al bajarla se bloquean más.',
-    rest: 'Desliza encima para ajustar la regla',
-    blocked: (n) => `Bloquea ${n} de 11`,
+  stack: {
+    label: 'Una pila de 36 placas, una por hora de detección, que se compacta hasta una sola al bajar la página.',
+    caption: (v) => `Tiempo de detección: ${v}`,
   },
   exp: {
     title: 'Del monitoreo de fraude reactivo al proactivo.',
     detection: 'Tiempo de detección de alertas de fraude',
-    hours: 'de trabajo manual a la semana, hoy automático',
+    hours: 'de trabajo manual, hoy automático',
     unit: '/semana',
     role: 'Trainee de Analítica de Fraude',
     org: 'Empresa de servicios financieros en Ecuador, desde 2025. Su equipo de fraude vigila una parte importante de las transacciones con tarjeta del país.',
@@ -162,13 +165,14 @@ const es = {
       ['Alertas detectadas hasta 36 horas después', 'Anomalías detectadas y alertadas en 5 minutos'],
       ['Procesos que tomaban horas', 'Los mismos procesos en segundos'],
     ],
-    stack: 'Python, Polars, SQL, ETL, detección de anomalías, dashboards.',
+    stack: 'Detección de anomalías con desviaciones estándar, reglas y árboles. Python, Polars, SQL, ETL, dashboards.',
     degree: 'Ingeniería de Software',
     school: 'Universidad de las Américas (UDLA), Quito',
     grad: 'Promedio 9.39/10, egreso en feb 2027',
   },
   proj: {
     title: 'Problemas que he asumido.',
+    other: 'Producto y eventos',
     more: 'Qué hice',
     items: [
       {
@@ -245,7 +249,9 @@ const es = {
   skills: {
     title: 'Con qué trabajo.',
     groups: [
-      ['Data & ML', 'Python, Polars, SQL, ETL, detección de anomalías, scikit-learn, DuckDB, dashboards'],
+      ['Detección de anomalías', 'Desviaciones estándar, reglas y árboles de decisión'],
+      ['Evaluación de modelos', 'Entrenamiento y comparación de modelos con precision, recall y F1-score'],
+      ['Datos', 'Python, Polars, SQL, ETL, scikit-learn, DuckDB, dashboards'],
       ['Ingeniería de IA', 'Agentes LLM, flujos multiagente, paralelismo, Claude Code'],
       ['Producto y entrega', 'Product Owner, Scrum, Jira, requerimientos, mapeo de procesos, RACI'],
       ['Web', 'Next.js, FastAPI, Supabase, Vercel'],

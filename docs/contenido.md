@@ -15,7 +15,7 @@
 
 | | EN | ES |
 |---|---|---|
-| Title | Gabriel Calderón · Data & ML for Fraud Prevention | Gabriel Calderón · Data & ML para prevención de fraude |
+| Title | Gabriel Calderón · Data Science for Fraud Prevention | Gabriel Calderón · Ciencia de datos para prevención de fraude |
 | Description | Fraud analytics, anomaly detection and automation for financial services. Software Engineer from Ecuador, open to remote roles. | Analítica de fraude, detección de anomalías y automatización para servicios financieros. Ingeniero de Software, disponible para trabajo remoto. |
 
 Navegación: About · Impact · Experience · Projects · Leadership · Skills · Contact  /  Sobre mí · Impacto · Experiencia · Proyectos · Liderazgo · Skills · Contacto
@@ -24,17 +24,21 @@ Navegación: About · Impact · Experience · Projects · Leadership · Skills �
 
 ## 1. Hero
 
+Enfoque (dic 2026): perfil de datos para ciberfraude. Orden: cifras (36 h → 5 min, 112+ h/semana), nombre, titular,
+subtítulo, stack y CTAs. Confirmado y publicable: detección de anomalías con desviaciones estándar, reglas y árboles;
+entrenamiento y evaluación de modelos con precision, recall y F1-score. La foto va en «About».
+
 **EN**
 - Eyebrow: `Data & ML · Fraud Prevention`
 - H1: **Gabriel Calderón**
-- Headline: I turn transaction data into decisions made in minutes, not days.
+- Headline: Data science for fraud: from transaction data to alerts in minutes.
 - Sub: Fraud analytics trainee and final-semester Software Engineering student, open to remote roles.
 - CTAs: `Get in touch` · `LinkedIn` · `GitHub` · (`Download CV` → [PENDIENTE: PDF])
 
 **ES**
 - Eyebrow: `Data & ML · Prevención de fraude`
 - H1: **Gabriel Calderón**
-- Headline: Convierto datos transaccionales en decisiones que se toman en minutos, no en días.
+- Headline: Ciencia de datos contra el fraude: de la transacción a la alerta en minutos.
 - Sub: Trainee de analítica de fraude y estudiante de último semestre de Software, disponible en remoto.
 - CTAs: `Hablemos` · `LinkedIn` · `GitHub` · (`Descargar CV` → [PENDIENTE])
 

@@ -6,7 +6,7 @@ import { MobileNav } from '@astryxdesign/core/MobileNav';
 import { SegmentedControl, SegmentedControlItem } from '@astryxdesign/core/SegmentedControl';
 import { noirTheme } from './theme/noir.js';
 import content from './content.js';
-import RuleFigure from './RuleFigure.jsx';
+import StackFigure from './StackFigure.jsx';
 
 const BASE = import.meta.env.BASE_URL;
 const EMAIL = 'gabriel1302cm@gmail.com';
@@ -18,7 +18,7 @@ const CERTS = [
   ['Design Thinking and Global Startup', 'KAIST on Coursera, May 2024', 'https://coursera.org/verify/E7F8CUNT6JSU'],
   ['Software Processes and Agile Practices', 'University of Alberta on Coursera, Nov 2022', 'https://coursera.org/verify/P47RGJWQGT7Q'],
 ];
-const SECTIONS = ['experience', 'projects', 'about', 'leadership', 'skills', 'contact'];
+const SECTIONS = ['experience', 'projects', 'skills', 'about', 'leadership', 'contact'];
 const external = { target: '_blank', rel: 'noopener' };
 
 const load = (key) => { try { return localStorage.getItem(key); } catch { return null; } };
@@ -29,11 +29,29 @@ const MOON = 'M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z';
 const MENU = 'M4 7h16M4 12h16M4 17h16';
 const icon = (d) => <svg className="icon" viewBox="0 0 24 24" aria-hidden="true"><path d={d} /></svg>;
 
+function Project({ p, more, level: Title = 'h3' }) {
+  return (
+    <article className="row">
+      <header><Title>{p.name}</Title><p className="muted">{p.role}</p></header>
+      <div>
+        <p>{p.problem}</p>
+        {p.result && <p className="result">{p.result}</p>}
+        <details>
+          <summary>{more}</summary>
+          <p>{p.did}</p>
+          <p className="muted">{p.stack}</p>
+        </details>
+      </div>
+    </article>
+  );
+}
+
 export default function App() {
   const [lang, setLang] = useState('en');
   const [mode, setMode] = useState('dark');
   const [menu, setMenu] = useState(false);
   const t = content[lang];
+  const [data, ...others] = t.proj.items;
 
   // Las preferencias se leen después de hidratar: el HTML prerenderizado es inglés y oscuro.
   useEffect(() => {
@@ -84,33 +102,26 @@ export default function App() {
         <main id="main">
           <section className="wrap hero" id="top">
             <div className="hero-copy">
+              <dl className="figures">
+                <div className="lead-figure"><dt>{t.exp.detection}</dt><dd><s>36 h</s> <span>5 min</span></dd></div>
+                <div><dt>{t.exp.hours}</dt><dd><span>112+ h</span><small>{t.exp.unit}</small></dd></div>
+              </dl>
               <h1>Gabriel Calderón</h1>
               <p className="headline">{t.hero.headline[0]}<em>{t.hero.headline[1]}</em>{t.hero.headline[2]}</p>
               <p className="lede">{t.hero.sub}</p>
+              <p className="hero-stack">{t.hero.stack}</p>
               <div className="ctas">
                 <Button size="lg" variant="primary" label={t.hero.cta} href="#contact" />
                 <a className="plain" href={LINKEDIN} {...external}>LinkedIn</a>
                 <a className="plain" href={GITHUB} {...external}>GitHub</a>
               </div>
             </div>
-            <div className="hero-visual">
-              <img
-                src={`${BASE}static/img/gabriel-880.webp`}
-                srcSet={`${BASE}static/img/gabriel-480.webp 480w, ${BASE}static/img/gabriel-880.webp 880w`}
-                sizes="(min-width: 900px) 400px, 100vw"
-                width="880" height="1100" alt={t.hero.alt} fetchPriority="high"
-              />
-              <RuleFigure t={t.rule} />
-            </div>
+            <StackFigure t={t.stack} />
           </section>
 
-          <section className="band section" id="experience">
-            <div className="wrap">
+          <section className="wrap section" id="experience">
+            <div>
               <h2>{t.exp.title}</h2>
-              <dl className="figures">
-                <div><dt>{t.exp.detection}</dt><dd><s>36 h</s> <span>5 min</span></dd></div>
-                <div><dt>{t.exp.hours}</dt><dd><span>112+ h</span><small>{t.exp.unit}</small></dd></div>
-              </dl>
               <h3>{t.exp.role}</h3>
               <p className="muted measure">{t.exp.org}</p>
               <table className="change">
@@ -126,66 +137,24 @@ export default function App() {
             </div>
           </section>
 
-          <section className="wrap section" id="projects">
-            <h2>{t.proj.title}</h2>
-            {t.proj.items.map((p) => (
-              <article className="row" key={p.name}>
-                <header><h3>{p.name}</h3><p className="muted">{p.role}</p></header>
+          <section className="band section" id="projects">
+            <div className="wrap">
+              <h2>{t.proj.title}</h2>
+              <Project p={data} more={t.proj.more} />
+              <article className="row">
+                <header><h3>{t.proj.oss.name}</h3><p className="muted">{t.proj.oss.role}</p></header>
                 <div>
-                  <p>{p.problem}</p>
-                  {p.result && <p className="result">{p.result}</p>}
-                  <details>
-                    <summary>{t.proj.more}</summary>
-                    <p>{p.did}</p>
-                    <p className="muted">{p.stack}</p>
-                  </details>
+                  <p>{t.proj.oss.desc}</p>
+                  <a className="plain" href={`${GITHUB}/FCORE-Project`} {...external}>{t.proj.oss.link}</a>
                 </div>
               </article>
-            ))}
-            <article className="row">
-              <header><h3>{t.proj.oss.name}</h3><p className="muted">{t.proj.oss.role}</p></header>
-              <div>
-                <p>{t.proj.oss.desc}</p>
-                <a className="plain" href={`${GITHUB}/FCORE-Project`} {...external}>{t.proj.oss.link}</a>
-              </div>
-            </article>
-          </section>
-
-          <section className="band section" id="about">
-            <div className="wrap split">
-              <div>
-                <h2>{t.about.title}</h2>
-                <p className="measure">{t.about.p1}</p>
-                <p className="muted measure">{t.about.p2}</p>
-              </div>
-              <dl className="facts">{t.about.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+              <h3 className="group">{t.proj.other}</h3>
+              {others.map((p) => <Project key={p.name} p={p} more={t.proj.more} level="h4" />)}
             </div>
           </section>
 
-          <section className="wrap section" id="leadership">
-            <h2>{t.lead.title}</h2>
-            {t.lead.items.map((item) => (
-              <article className="row" key={item.role}>
-                <header><h3>{item.role}</h3><p className="muted">{item.where}</p></header>
-                <div>
-                  <p>{item.desc}</p>
-                  {item.hasBars && (
-                    <div className="bars" role="group" aria-label={t.lead.survey}>
-                      {t.lead.bars.map(([label, value]) => (
-                        <div key={label}>
-                          <span>{label}</span><span>{value}%</span>
-                          <i aria-hidden="true"><b style={{ transform: `scaleX(${value / 100})` }} /></i>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              </article>
-            ))}
-          </section>
-
-          <section className="band section" id="skills">
-            <div className="wrap">
+          <section className="wrap section" id="skills">
+            <div>
               <h2>{t.skills.title}</h2>
               <dl className="facts wide">{t.skills.groups.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
               <div className="split even">
@@ -206,6 +175,49 @@ export default function App() {
                   <a className="plain" href={MORE_CERTS} {...external}>{t.skills.moreCerts}</a>
                 </div>
               </div>
+            </div>
+          </section>
+
+          <section className="wrap section" id="about">
+            <div className="split">
+              <div>
+                <h2>{t.about.title}</h2>
+                <p className="measure">{t.about.p1}</p>
+                <p className="muted measure">{t.about.p2}</p>
+              </div>
+              <div className="about-side">
+                <img
+                  src={`${BASE}static/img/gabriel-880.webp`}
+                  srcSet={`${BASE}static/img/gabriel-480.webp 480w, ${BASE}static/img/gabriel-880.webp 880w`}
+                  sizes="(min-width: 900px) 400px, 100vw"
+                  width="880" height="1100" alt={t.hero.alt} loading="lazy"
+                />
+                <dl className="facts">{t.about.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+              </div>
+            </div>
+          </section>
+
+          <section className="band section" id="leadership">
+            <div className="wrap">
+            <h2>{t.lead.title}</h2>
+            {t.lead.items.map((item) => (
+              <article className="row" key={item.role}>
+                <header><h3>{item.role}</h3><p className="muted">{item.where}</p></header>
+                <div>
+                  <p>{item.desc}</p>
+                  {item.hasBars && (
+                    <div className="bars" role="group" aria-label={t.lead.survey}>
+                      {t.lead.bars.map(([label, value]) => (
+                        <div key={label}>
+                          <span>{label}</span><span>{value}%</span>
+                          <i aria-hidden="true"><b style={{ transform: `scaleX(${value / 100})` }} /></i>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </article>
+            ))}
             </div>
           </section>
 
