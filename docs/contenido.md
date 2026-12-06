@@ -3,6 +3,9 @@
 > Documento de trabajo. Todo lo que está aquí es lo que irá a la web; lo marcado con `[PENDIENTE]` no se publica
 > hasta tener el dato. Idioma por defecto: **EN**, con botón a **ES**.
 >
+> El texto publicado vive en `src/content.js`. Desde la versión React la página usa menos texto que este documento
+> y no tiene franja de cifras aparte.
+>
 > Reglas de confidencialidad: no se nombra al empleador; TITA se describe de forma genérica, sin repo,
 > coautor ni entidad; no se publican nombres de autoridades ni datos de estudiantes; Summit sin nombres de empresas.
 
@@ -25,18 +28,14 @@ Navegación: About · Impact · Experience · Projects · Leadership · Skills �
 - Eyebrow: `Data & ML · Fraud Prevention`
 - H1: **Gabriel Calderón**
 - Headline: I turn transaction data into decisions made in minutes, not days.
-- Sub: Fraud analytics trainee at a financial services company whose fraud team watches over ~70% of Ecuador's
-  credit card transactions. Final-semester Software Engineering student (GPA 9.39/10). Open to remote roles in
-  Data/ML and Fraud Analytics.
+- Sub: Fraud analytics trainee and final-semester Software Engineering student, open to remote roles.
 - CTAs: `Get in touch` · `LinkedIn` · `GitHub` · (`Download CV` → [PENDIENTE: PDF])
 
 **ES**
 - Eyebrow: `Data & ML · Prevención de fraude`
 - H1: **Gabriel Calderón**
 - Headline: Convierto datos transaccionales en decisiones que se toman en minutos, no en días.
-- Sub: Trainee de analítica de fraude en una empresa de servicios financieros cuyo equipo de fraude vigila cerca del
-  70% de las transacciones con tarjeta de crédito del Ecuador. Último semestre de Ingeniería de Software
-  (promedio 9.39/10). Disponible para trabajo remoto en Data/ML y Fraud Analytics.
+- Sub: Trainee de analítica de fraude y estudiante de último semestre de Software, disponible en remoto.
 - CTAs: `Hablemos` · `LinkedIn` · `GitHub` · (`Descargar CV` → [PENDIENTE])
 
 ---
@@ -47,7 +46,6 @@ Navegación: About · Impact · Experience · Projects · Leadership · Skills �
 |---|---|---|
 | **36 h → 5 min** | Fraud alert detection time | Tiempo de detección de alertas de fraude |
 | **112+ h/week** | Manual team work now fully automated | Horas semanales de trabajo manual, hoy automáticas |
-| **~70%** | of Ecuador's credit card transactions under the monitoring I helped rebuild | de las transacciones de crédito del país bajo el monitoreo que ayudé a rediseñar |
 | **3,000+** | Attendees at university events powered by apps I led | Asistentes en eventos universitarios con apps que lideré |
 | **71** | People in the student government team I helped organize | Personas en el equipo de gobierno estudiantil que ayudé a organizar |
 

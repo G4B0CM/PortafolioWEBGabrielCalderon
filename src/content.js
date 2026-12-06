@@ -1,0 +1,263 @@
+// Todo el texto del sitio. Si cambias algo en `en`, actualiza la misma clave en `es`.
+// Fuente de verdad: docs/contenido.md.
+const en = {
+  title: 'Gabriel Calderón · Data & ML for Fraud Prevention',
+  desc: 'Fraud analytics, anomaly detection and automation for financial services. Software Engineer from Ecuador, open to remote roles.',
+  skip: 'Skip to content',
+  nav: { experience: 'Experience', projects: 'Projects', about: 'About', leadership: 'Leadership', skills: 'Skills', contact: 'Contact' },
+  ui: { home: 'Gabriel Calderón, home', menu: 'Open menu', nav: 'Navigation', lang: 'Language', toLight: 'Switch to light theme', toDark: 'Switch to dark theme' },
+  hero: {
+    headline: ['I turn transaction data into decisions made in ', 'minutes', ', not days.'],
+    sub: 'Fraud analytics trainee and final-semester Software Engineering student, open to remote roles.',
+    cta: 'Get in touch',
+    alt: 'Portrait of Gabriel Calderón',
+  },
+  rule: {
+    label: 'A row of transactions in front of a rule rail: lower the rail and more of them are blocked.',
+    rest: 'Drag over it to set the rule',
+    blocked: (n) => `Blocks ${n} of 11`,
+  },
+  exp: {
+    title: 'From reactive to proactive fraud monitoring.',
+    detection: 'Fraud alert detection time',
+    hours: 'of manual work a week, now automated',
+    unit: '/week',
+    role: 'Fraud Analytics Trainee',
+    org: 'Financial services company in Ecuador, 2025 to present. Its fraud team watches over a significant share of the country’s card transactions.',
+    before: 'Before',
+    after: 'Now',
+    rows: [
+      ['Monitoring in spreadsheets', 'Live observability of transactional behavior'],
+      ['Alerts found up to 36 hours later', 'Anomalies flagged and alerted in 5 minutes'],
+      ['Processes that took hours', 'The same processes in seconds'],
+    ],
+    stack: 'Python, Polars, SQL, ETL, anomaly detection, dashboards.',
+    degree: 'B.Sc. Software Engineering',
+    school: 'Universidad de las Américas (UDLA), Quito',
+    grad: 'GPA 9.39/10, graduating Feb 2027',
+  },
+  proj: {
+    title: 'Problems I’ve taken on.',
+    more: 'What I did',
+    items: [
+      {
+        name: 'Anti-fraud rule recommender',
+        role: 'Thesis, Product Owner',
+        problem: 'Fraud teams tune blocking rules by intuition, and every bad rule either lets fraud through or blocks good customers.',
+        did: 'Product Owner of a two-person team. I defined the product, backlog and experiments for a system that recommends anti-fraud rules and simulates their effect on a transaction authorizer before deployment. Synthetic data only.',
+        stack: 'Python, Polars, DuckDB, scikit-learn, FastAPI, Streamlit, Scrum with Jira.',
+      },
+      {
+        name: 'Fiestas de Quito event platform',
+        role: 'Lead',
+        problem: 'Event sign-ups ran on plain Google Forms, with no restrictions, no terms of use and no way to verify payments.',
+        did: 'Built a themed platform that centralizes the event’s logistics: payment receipt validation, OCR-based duplicate receipt detection, anti-abuse policies and an auditable online raffle with transparent verification.',
+        stack: 'OCR, anti-abuse rules, auditable raffle.',
+      },
+      {
+        name: 'Operación Pantera: gamified onboarding rally',
+        role: 'Lead',
+        problem: 'Freshman inductions were long talks that new students forgot by the next day.',
+        did: 'Led a web app for a gamified survival rally, built for a roster of 2,874 students and 185 mentors. Students scan a QR code and log in, are assigned to a squad and a mentor, and complete 10 on-campus stations while organizers track groups and scores live.',
+        stack: 'Next.js, Supabase, Vercel, Playwright, AI-agent-assisted development.',
+      },
+      {
+        name: 'Business Summit digital passport',
+        role: 'Product and Project Manager',
+        problem: 'A career summit with 20 of the country’s largest companies had no visibility into how students moved through the event.',
+        did: 'Wrote the requirements and managed the team behind a digital passport that tracked foot traffic, identified the most visited companies and showed students job opportunities in real time. I also designed the volunteer operation so every area ran in parallel.',
+        stack: 'Requirements, product management, Next.js, Supabase, Vercel.',
+      },
+    ],
+    oss: {
+      name: 'FCORE: fraud detection core',
+      role: 'Open source, in development',
+      desc: 'A fraud detection platform simulating a banking scenario, with Clean Architecture, JWT auth and role-based access. Rules and ML scoring are on the roadmap.',
+      link: 'See the code on GitHub',
+    },
+  },
+  about: {
+    title: 'A software engineer who fell for fraud.',
+    p1: 'My thesis goes one step past monitoring: recommending anti-fraud rules and simulating their impact before they go live.',
+    p2: 'Outside work I like building things for people at scale, because good teams are built off the screen too.',
+    facts: [['Based in', 'Quito, Ecuador (UTC−5)'], ['English', 'B2, working toward C1'], ['Looking for', 'Remote roles in Data/ML and Fraud Analytics']],
+  },
+  lead: {
+    title: 'I like building teams as much as building software.',
+    survey: 'What the running survey said',
+    bars: [['Want a new route every month', 86], ['Asked for a beginner 3 km group', 39]],
+    items: [
+      {
+        role: 'Vice President, Student Government',
+        where: 'ASEUDLA, Nov 2025 to Jan 2027',
+        desc: 'Turned a volunteer council into an organization that runs like a company, with RACI roles, process mapping, approval gates, shared databases and feedback systems for a 71-person team. Led apps for events with 3,000+ attendees.',
+      },
+      {
+        role: 'President, UDLA Running Club',
+        where: 'Present',
+        desc: 'Built a 400-member community that averages about 50 runners per session. A survey of 71 members reshaped our schedules, routes and pace groups.',
+        hasBars: true,
+      },
+      {
+        role: 'President, Faculty of Engineering & Applied Sciences',
+        where: 'FICA, 2024 to Nov 2025',
+        desc: 'Organized the FICA Hackathon for the UN Sustainable Development Goals with 100+ participants.',
+      },
+      {
+        role: 'Mentor, STEMHer Educathon',
+        where: 'WARMI & Codeis, 2025',
+        desc: 'Mentored teams of young women building tech solutions, promoting women’s leadership in STEM.',
+      },
+    ],
+  },
+  skills: {
+    title: 'What I work with.',
+    groups: [
+      ['Data & ML', 'Python, Polars, SQL, ETL, anomaly detection, scikit-learn, DuckDB, dashboards'],
+      ['AI engineering', 'LLM agents, multi-agent workflows, parallelism, Claude Code'],
+      ['Product & delivery', 'Product Owner, Scrum, Jira, requirements, process mapping, RACI'],
+      ['Web', 'Next.js, FastAPI, Supabase, Vercel'],
+    ],
+    awards: 'Awards',
+    awardList: [
+      ['1st place, Interact2Hack', 'Universidad San Francisco de Quito, Mar 2025. A video game built in 24 hours (university category).'],
+      ['Mentor recognition, STEMHer Educathon 2025', 'WARMI & Codeis'],
+    ],
+    certs: 'Certifications',
+    moreCerts: 'See 25+ more certificates',
+  },
+  contact: { title: 'If you’re fighting fraud with data, let’s talk.', sub: 'I reply within a day.' },
+  footer: 'Designed and built by me',
+};
+
+const es = {
+  title: 'Gabriel Calderón · Data & ML para prevención de fraude',
+  desc: 'Analítica de fraude, detección de anomalías y automatización para servicios financieros. Ingeniero de Software de Ecuador, disponible para trabajo remoto.',
+  skip: 'Ir al contenido',
+  nav: { experience: 'Experiencia', projects: 'Proyectos', about: 'Sobre mí', leadership: 'Liderazgo', skills: 'Skills', contact: 'Contacto' },
+  ui: { home: 'Gabriel Calderón, inicio', menu: 'Abrir menú', nav: 'Navegación', lang: 'Idioma', toLight: 'Cambiar a tema claro', toDark: 'Cambiar a tema oscuro' },
+  hero: {
+    headline: ['Convierto datos transaccionales en decisiones que se toman en ', 'minutos', ', no en días.'],
+    sub: 'Trainee de analítica de fraude y estudiante de último semestre de Software, disponible en remoto.',
+    cta: 'Hablemos',
+    alt: 'Retrato de Gabriel Calderón',
+  },
+  rule: {
+    label: 'Una fila de transacciones delante de la barra de una regla: al bajarla se bloquean más.',
+    rest: 'Desliza encima para ajustar la regla',
+    blocked: (n) => `Bloquea ${n} de 11`,
+  },
+  exp: {
+    title: 'Del monitoreo de fraude reactivo al proactivo.',
+    detection: 'Tiempo de detección de alertas de fraude',
+    hours: 'de trabajo manual a la semana, hoy automático',
+    unit: '/semana',
+    role: 'Trainee de Analítica de Fraude',
+    org: 'Empresa de servicios financieros en Ecuador, desde 2025. Su equipo de fraude vigila una parte importante de las transacciones con tarjeta del país.',
+    before: 'Antes',
+    after: 'Ahora',
+    rows: [
+      ['Monitoreo en hojas de Excel', 'Observabilidad en vivo del comportamiento transaccional'],
+      ['Alertas detectadas hasta 36 horas después', 'Anomalías detectadas y alertadas en 5 minutos'],
+      ['Procesos que tomaban horas', 'Los mismos procesos en segundos'],
+    ],
+    stack: 'Python, Polars, SQL, ETL, detección de anomalías, dashboards.',
+    degree: 'Ingeniería de Software',
+    school: 'Universidad de las Américas (UDLA), Quito',
+    grad: 'Promedio 9.39/10, egreso en feb 2027',
+  },
+  proj: {
+    title: 'Problemas que he asumido.',
+    more: 'Qué hice',
+    items: [
+      {
+        name: 'Recomendador de reglas antifraude',
+        role: 'Tesis, Product Owner',
+        problem: 'Los equipos de fraude ajustan sus reglas de bloqueo por intuición, y cada regla mal calibrada deja pasar fraude o bloquea a buenos clientes.',
+        did: 'Product Owner de un equipo de dos personas. Definí el producto, el backlog y los experimentos de un sistema que recomienda reglas antifraude y simula su efecto en un autorizador de transacciones antes de desplegarlas. Solo con datos sintéticos.',
+        stack: 'Python, Polars, DuckDB, scikit-learn, FastAPI, Streamlit, Scrum con Jira.',
+      },
+      {
+        name: 'Plataforma de eventos Fiestas de Quito',
+        role: 'Líder',
+        problem: 'Las inscripciones se manejaban con formularios de Google planos, sin restricciones, sin términos de uso y sin forma de verificar pagos.',
+        did: 'Construí una plataforma ambientada que centraliza la logística del evento: validación de comprobantes, deduplicación de comprobantes con OCR, políticas antiabuso y una rifa online auditable con verificación transparente.',
+        stack: 'OCR, reglas antiabuso, rifa auditable.',
+      },
+      {
+        name: 'Operación Pantera: rally de inducción gamificado',
+        role: 'Líder',
+        problem: 'Las inducciones eran charlas largas que los nuevos estudiantes olvidaban al día siguiente.',
+        did: 'Lideré una web app para un rally de supervivencia gamificado, construida para un padrón de 2.874 estudiantes y 185 padrinos. El estudiante escanea un QR, entra, queda asignado a un escuadrón y un padrino, y recorre 10 estaciones del campus mientras la organización sigue grupos y puntajes en vivo.',
+        stack: 'Next.js, Supabase, Vercel, Playwright, desarrollo con agentes de IA.',
+      },
+      {
+        name: 'Pasaporte digital del Summit Empresarial',
+        role: 'Product y Project Manager',
+        problem: 'Un summit de empleabilidad con 20 de las empresas más grandes del país no sabía cómo se movían los estudiantes durante el evento.',
+        did: 'Escribí los requerimientos y gestioné al equipo de un pasaporte digital que registraba el flujo de personas, identificaba las empresas más visitadas y mostraba oportunidades laborales en tiempo real. También diseñé la operación de voluntarios para que todas las áreas trabajaran en simultáneo.',
+        stack: 'Requerimientos, gestión de producto, Next.js, Supabase, Vercel.',
+      },
+    ],
+    oss: {
+      name: 'FCORE: núcleo de detección de fraude',
+      role: 'Open source, en desarrollo',
+      desc: 'Plataforma de detección de fraude que simula un escenario bancario, con Clean Architecture, autenticación JWT y control de acceso por roles. Reglas y scoring con ML en el roadmap.',
+      link: 'Ver el código en GitHub',
+    },
+  },
+  about: {
+    title: 'Un ingeniero de software que se enamoró del fraude.',
+    p1: 'Mi tesis va un paso más allá del monitoreo: recomendar reglas antifraude y simular su impacto antes de ponerlas en producción.',
+    p2: 'Fuera del trabajo me gusta construir cosas para muchas personas, porque los buenos equipos también se construyen fuera de la pantalla.',
+    facts: [['Desde', 'Quito, Ecuador (UTC−5)'], ['Inglés', 'B2, camino a C1'], ['Busco', 'Trabajo remoto en Data/ML y Fraud Analytics']],
+  },
+  lead: {
+    title: 'Me gusta construir equipos tanto como construir software.',
+    survey: 'Lo que dijo la encuesta de running',
+    bars: [['Quieren una ruta nueva cada mes', 86], ['Pidieron un grupo de 3 km para empezar', 39]],
+    items: [
+      {
+        role: 'Vicepresidente, Gobierno Estudiantil',
+        where: 'ASEUDLA, nov 2025 a ene 2027',
+        desc: 'Transformé un consejo de voluntarios en una organización que funciona como empresa, con cargos RACI, mapeo de procesos, puntos de aprobación, bases de datos compartidas y sistemas de feedback para un equipo de 71 personas. Lideré apps para eventos de más de 3.000 asistentes.',
+      },
+      {
+        role: 'Presidente, Running Club UDLA',
+        where: 'Actualidad',
+        desc: 'Una comunidad de 400 miembros con un promedio de unos 50 corredores por actividad. Una encuesta a 71 miembros redefinió horarios, rutas y grupos por ritmo.',
+        hasBars: true,
+      },
+      {
+        role: 'Presidente, Facultad de Ingeniería y Ciencias Aplicadas',
+        where: 'FICA, 2024 a nov 2025',
+        desc: 'Organicé el Hackathon FICA por los Objetivos de Desarrollo Sostenible con más de 100 participantes.',
+      },
+      {
+        role: 'Mentor, Educatón STEMHer',
+        where: 'WARMI & Codeis, 2025',
+        desc: 'Mentoré equipos de jóvenes mujeres que desarrollaban soluciones tecnológicas, impulsando el liderazgo femenino en STEM.',
+      },
+    ],
+  },
+  skills: {
+    title: 'Con qué trabajo.',
+    groups: [
+      ['Data & ML', 'Python, Polars, SQL, ETL, detección de anomalías, scikit-learn, DuckDB, dashboards'],
+      ['Ingeniería de IA', 'Agentes LLM, flujos multiagente, paralelismo, Claude Code'],
+      ['Producto y entrega', 'Product Owner, Scrum, Jira, requerimientos, mapeo de procesos, RACI'],
+      ['Web', 'Next.js, FastAPI, Supabase, Vercel'],
+    ],
+    awards: 'Reconocimientos',
+    awardList: [
+      ['1.er lugar, Interact2Hack', 'Universidad San Francisco de Quito, mar 2025. Un videojuego desarrollado en 24 horas (categoría universitaria).'],
+      ['Reconocimiento como mentor, Educatón STEMHer 2025', 'WARMI & Codeis'],
+    ],
+    certs: 'Certificaciones',
+    moreCerts: 'Ver más de 25 certificados',
+  },
+  contact: { title: 'Si estás combatiendo el fraude con datos, hablemos.', sub: 'Respondo en menos de un día.' },
+  footer: 'Diseñado y construido por mí',
+};
+
+export default { en, es };
