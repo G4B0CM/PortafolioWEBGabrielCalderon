@@ -52,6 +52,7 @@ const en = {
         role: 'Lead',
         problem: 'Event sign-ups ran on plain Google Forms, with no restrictions, no terms of use and no way to verify payments.',
         did: 'Built a themed platform that centralizes the event’s logistics: payment receipt validation, OCR-based duplicate receipt detection, anti-abuse policies and an auditable online raffle with transparent verification.',
+        result: 'Three simultaneous sub-events on three campuses reached 3,500+ people, on a budget of over US$12,000. The site handled 1,400+ requests on event day.',
         stack: 'OCR, anti-abuse rules, auditable raffle.',
       },
       {
@@ -182,6 +183,7 @@ const es = {
         role: 'Líder',
         problem: 'Las inscripciones se manejaban con formularios de Google planos, sin restricciones, sin términos de uso y sin forma de verificar pagos.',
         did: 'Construí una plataforma ambientada que centraliza la logística del evento: validación de comprobantes, deduplicación de comprobantes con OCR, políticas antiabuso y una rifa online auditable con verificación transparente.',
+        result: 'Tres subeventos simultáneos en tres campus llegaron a más de 3.500 personas, con un presupuesto de más de US$12.000. La web soportó más de 1.400 peticiones el día del evento.',
         stack: 'OCR, reglas antiabuso, rifa auditable.',
       },
       {

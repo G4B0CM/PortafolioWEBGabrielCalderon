@@ -96,6 +96,7 @@ body { margin: 0; }
 /* Filas: proyectos y liderazgo */
 .row { display: grid; gap: 12px; padding-block: 32px; border-top: 1px solid var(--color-border); }
 .row > * { min-width: 0; }
+.page .result { margin-top: 12px; font-weight: 700; }
 .row summary { cursor: pointer; list-style: none; min-height: 44px; display: flex; align-items: center; gap: 8px; color: var(--color-text-accent); font-weight: 700; }
 .row summary::-webkit-details-marker { display: none; }
 .row summary::before { content: "+"; width: 1ch; }

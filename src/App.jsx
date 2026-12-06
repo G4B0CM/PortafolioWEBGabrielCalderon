@@ -133,6 +133,7 @@ export default function App() {
                 <header><h3>{p.name}</h3><p className="muted">{p.role}</p></header>
                 <div>
                   <p>{p.problem}</p>
+                  {p.result && <p className="result">{p.result}</p>}
                   <details>
                     <summary>{t.proj.more}</summary>
                     <p>{p.did}</p>

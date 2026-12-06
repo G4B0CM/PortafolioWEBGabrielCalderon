@@ -126,7 +126,10 @@ Foto: `static/img/foto_actual.jpeg` (a confirmar en diseño).
 - *What I did*: Built a fully themed platform that centralizes the event's logistics: payment receipt validation,
   **OCR-based duplicate receipt detection**, anti-abuse policies and an **auditable online raffle** with
   transparent verification.
-- *Impact*: [PENDIENTE: el evento es el 4 de diciembre; registros, comprobantes validados, duplicados detectados].
+- *Impact*: **3,500+ people** across **3 simultaneous sub-events** on 3 campuses; budget of over **US$12,000**;
+  the site handled **1,400+ requests** on event day.
+- Detalle (no publicado): 70 personas en Colón, 1.200 en Granados y el resto en UDLA Park.
+- [PENDIENTE: comprobantes validados y duplicados detectados].
 - Tags: [PENDIENTE: stack] · OCR · Fraud-prevention logic
 - Repo privado → sin enlace (o se hace público).
 
@@ -136,6 +139,8 @@ Foto: `static/img/foto_actual.jpeg` (a confirmar en diseño).
 - *Qué hice*: una plataforma ambientada por completo en Fiestas de Quito que centraliza la logística: validación de
   comprobantes, **deduplicación de comprobantes con OCR**, políticas antiabuso y una **rifa online auditable** con
   verificación transparente.
+- *Impacto*: **más de 3.500 personas** en **3 subeventos simultáneos** en 3 campus; presupuesto de más de
+  **US$12.000**; la web soportó **más de 1.400 peticiones** el día del evento.
 
 ### 5.3 Operación Pantera: gamified onboarding rally · Lead
 **EN**
