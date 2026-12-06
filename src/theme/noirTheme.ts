@@ -25,6 +25,7 @@ export const noirTheme = defineTheme({
     '--color-on-accent': ['#C6FF3D', '#0A0A0B'],
     '--color-text-accent': ['#3A6A00', '#C6FF3D'],
     '--color-icon-accent': ['#3A6A00', '#C6FF3D'],
+    '--color-signal': ['#00707F', '#22E1F0'],
     '--radius-element': '10px',
     '--radius-container': '18px',
   },

@@ -16,7 +16,8 @@ Tema **oscuro por defecto** (no sigue al sistema); el claro solo se activa con e
 | `--color-text-primary` | `#F4F5F0` | `#0B0B0C` | Texto principal |
 | `--color-text-secondary` | `#A6A9A1` | `#4B4E46` | Texto secundario |
 | `--color-accent` | `#C6FF3D` | `#0B0B0C` | Relleno del botón principal |
-| `--color-text-accent` | `#C6FF3D` | `#3A6A00` | Marca como texto y trazo activo |
+| `--color-text-accent` | `#C6FF3D` | `#3A6A00` | Marca como texto, acción y resultado |
+| `--color-signal` | `#22E1F0` | `#00707F` | Cian: señal detectada (punto del logo, progreso, figura) |
 
 ## Tipografía
 - Titulares: **League Spartan** 600–800 (Google Fonts). Geométrica, firme.
@@ -26,7 +27,8 @@ Tema **oscuro por defecto** (no sigue al sistema); el claro solo se activa con e
 - Cifras grandes: League Spartan con numerales tabulares.
 
 ## Composición y patrones firma
-- **El umbral**: una fila de transacciones y la barra de una regla; se baja y bloquea más. Es la firma, en el hero.
+- **Colapso**: 36 placas, una por hora de detección, que se compactan hasta una al hacer scroll. Firma del hero,
+  junto a las cifras, que van primero.
 - Cifras grandes con el «antes y después» (36 h tachado, 5 min).
 - Radios: 10 px (controles), 18 px (contenedores).
 - Sin etiquetas sobre los títulos, sin mayúsculas espaciadas, sin puntos decorativos. Filas y líneas antes que tarjetas.
